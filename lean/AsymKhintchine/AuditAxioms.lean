@@ -1,0 +1,18 @@
+import AsymKhintchine.Basic
+
+#print axioms AsymKhintchine.supercritical_deriv_pos
+#print axioms AsymKhintchine.minorant_outer_quad_nonneg
+#print axioms AsymKhintchine.affine_offset_strictly_below_centered
+#print axioms AsymKhintchine.banach_p0_sharp_bound
+#print axioms AsymKhintchine.cubic_sum_identity
+#print axioms AsymKhintchine.sextic_coeff_sum
+#print axioms AsymKhintchine.sextic_s2_minus_ex6
+#print axioms AsymKhintchine.sextic_gaussian_coeffs_neg
+#print axioms AsymKhintchine.cauchy_schwarz_t3_sq_le_t2_t4
+#print axioms AsymKhintchine.b6_p4_equal_weights
+#print axioms AsymKhintchine.b6_p4_outside_window_identity
+#print axioms AsymKhintchine.b6_p4_k2_inner_pos
+#print axioms AsymKhintchine.b6_p4_k1_ge3_sos
+#print axioms AsymKhintchine.b6_p4_k1_m1_pos
+#print axioms AsymKhintchine.b6_p4_k1_m2_pos
+#print axioms AsymKhintchine.r3_antisym_witness_beats_x1_and_gaussian
