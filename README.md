@@ -1,6 +1,6 @@
 # Asymmetric Bernoulli Khintchine and Khinchine-Kahane Inequalities
 
-Public MIT verification repository accompanying the manuscript *Asymmetric Bernoulli Khintchine and Khinchine-Kahane Inequalities: Exact Constants, Gaussian Extinction, and Finite-Dimensional Symmetry Breaking* (`paper/main.tex` / `paper/main.pdf`).
+Public MIT verification repository accompanying the manuscript *Asymmetric Bernoulli Khintchine and Khinchine-Kahane Inequalities: Exact Constants, Sub-Critical Gaussian Extinction, and Finite-Dimensional Symmetry Breaking* (`paper/main.tex` / `paper/main.pdf`).
 
 ## Main Theorems
 
@@ -17,6 +17,10 @@ For $p \in (0, 1/2]$, $q = 1 - p$, and i.i.d. standardized asymmetric Bernoulli 
 # Layer 1: AST (0,0,0) zero-float exact-Q + FLINT-Arb certificate suite
 python3 verify/check_ast_zero_float.py verify/verify_zero_float.py
 python3 verify/verify_zero_float.py
+
+# Layer 1b: independent second implementation of Certificate C3 (mpmath interval arithmetic,
+# termwise g_1', Stirling-number Cauchy coefficients, adaptive bisection; prints per-region margins)
+python3 verify/c3_independent_mpmath.py
 
 # Layer 2: 50-digit mpmath independent cross-check
 python3 verify/hp_check.py

@@ -22,6 +22,9 @@ jobs:
         run: |
           python verify/check_ast_zero_float.py verify/verify_zero_float.py
           python verify/verify_zero_float.py
+      - name: Layer 1b - Independent second implementation of Certificate C3 (mpmath interval arithmetic)
+        run: |
+          python verify/c3_independent_mpmath.py
       - name: Layer 2 - 50-digit mpmath high-precision cross-check
         run: |
           python verify/hp_check.py

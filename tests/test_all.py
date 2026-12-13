@@ -171,3 +171,53 @@ def test_negative_control_invalid_arb_interval_rejected():
     overlapping = vzf.iv_from_q(Fraction(-1, 1000), Fraction(1, 1000))
     assert not vzf.arb_lower_positive(overlapping)
     assert not vzf.arb_upper_less_than(overlapping, arb(0))
+
+
+def test_r4_umo1_gamma_formula_real_m_derivation():
+    """UMO-1: J(m) = int_0^inf (1 - |cos v|^{2m}) v^{-2} dv
+    = int_0^{pi/2} (1 - cos^{2m} u) / sin^2 u du = 2m int_0^{pi/2} cos^{2m} u du
+    = sqrt(pi) Gamma(m + 1/2) / Gamma(m), for NON-integer real m >= 1."""
+    import mpmath as mp
+    mp.mp.dps = 30
+    for m in [mp.mpf(1), mp.mpf(3) / 2, mp.mpf(27) / 10, mp.mpf(5) + mp.mpf(1) / 3]:
+        closed = mp.sqrt(mp.pi) * mp.gamma(m + mp.mpf(1) / 2) / mp.gamma(m)
+        folded = mp.quad(lambda u: (1 - mp.cos(u) ** (2 * m)) / mp.sin(u) ** 2, [0, mp.pi / 2])
+        parts = 2 * m * mp.quad(lambda u: mp.cos(u) ** (2 * m), [0, mp.pi / 2])
+        # direct integral over [0, 60 pi] plus the tail bound 0 <= tail <= 1/(60 pi)
+        direct = mp.quad(lambda v: (1 - abs(mp.cos(v)) ** (2 * m)) / v ** 2,
+                         [k * mp.pi / 2 for k in range(0, 121)])
+        assert abs(folded - closed) < mp.mpf(10) ** -15
+        assert abs(parts - closed) < mp.mpf(10) ** -15
+        assert 0 <= closed - direct <= 1 / (60 * mp.pi) + mp.mpf(10) ** -15
+        F = mp.sqrt(2) / (mp.pi * mp.sqrt(m)) * closed
+        assert abs(F - mp.sqrt(2 / mp.pi) * mp.gamma(m + mp.mpf(1) / 2) / (mp.sqrt(m) * mp.gamma(m))) < mp.mpf(10) ** -25
+
+
+def test_r4_umo3_termwise_derivative_bounds():
+    """UMO-3: t_n(a) = a^{-1} cos a sin^{2n-1} a satisfies, on (0, 1/8],
+    t_1' < 0, t_n'(a) <= (2n-1) a^{2n-3}, |t_n'(a)| <= (2n+1) a^{2n-3} (n >= 2)."""
+    import mpmath as mp
+    mp.mp.dps = 30
+    for k in range(1, 201):
+        a = mp.mpf(k) / 1600
+        t1p = mp.diff(lambda x: mp.cos(x) * mp.sin(x) / x, a)
+        assert t1p < 0
+        for n in range(2, 9):
+            tnp = mp.diff(lambda x: mp.cos(x) * mp.sin(x) ** (2 * n - 1) / x, a)
+            assert tnp <= (2 * n - 1) * a ** (2 * n - 3) * (1 + mp.mpf(10) ** -20)
+            assert abs(tnp) <= (2 * n + 1) * a ** (2 * n - 3) * (1 + mp.mpf(10) ** -20)
+    a = Fraction(1, 8)
+    assert Fraction(5, 4) * a + Fraction(15, 8) * a ** 3 + 7 * a ** 5 / (1 - a ** 2) ** 2 == Fraction(371897, 2322432)
+
+
+def test_r4_m4_binding_corner_true_value_vs_upper_bound():
+    """m4: at (a, r) = (11/10, 2), U_5 (-2 ln cos a) ~ 0.985 while R_{1,2}(11/10) ~ 0.968."""
+    import mpmath as mp
+    mp.mp.dps = 30
+    a = mp.mpf(11) / 10
+    true_rm = mp.nsum(lambda k: (k * mp.pi + a) ** -2 - ((k + 1) * mp.pi - a) ** -2, [0, mp.inf])
+    u5 = a ** -2 - (mp.pi - a) ** -2 + (mp.pi + a) ** -2 - (2 * mp.pi - a) ** -2 + (2 * mp.pi + a) ** -2
+    lg = -2 * mp.log(mp.cos(a))
+    assert abs(u5 * lg - mp.mpf("0.9854")) < mp.mpf("0.0005")
+    assert abs(true_rm * lg - mp.mpf("0.9678")) < mp.mpf("0.0005")
+    assert true_rm < u5

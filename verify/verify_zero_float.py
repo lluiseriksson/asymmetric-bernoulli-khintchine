@@ -274,7 +274,8 @@ def eval_g1_prime_ub(th_iv: arb, a_iv: arb, cs_arb: list[arb]) -> arb:
     s2a = two_a.sin()
     # Exact alternating series for h'(a) = (2a*cos(2a) - sin(2a)) / (2a^2)
     # = sum_{m>=1} (-1)^m * (4*m / (2m+1)!) * (2a)^(2m-1).
-    # For 2a <= 216/100, consecutive magnitudes strictly decrease for all m >= 1;
+    # For 2a <= 225/100 (a <= 11/10 gives 2a <= 22/10), consecutive magnitudes strictly decrease for all m >= 1
+    # (ratio <= 2 * (225/100)^2 / 20 = 0.50625 < 1);
     # stopping at even m=6 gives a certified upper bound >= h'(a) with zero cancellation!
     assert arb_upper_less_than(two_a, q_to_arb(Fraction(225, 100)))
     hp_ub = arb(0)
@@ -329,9 +330,16 @@ def cert_3_nazarov_podkorytov_single_crossing() -> dict:
         + Fraction(7, 1) * (a0 ** 5) / ((Fraction(1, 1) - a0 ** 2) ** 2)
     )
     assert fb_small_ub < Fraction(17, 100)
+    # Paper (Lemma 4.2 Step 2): f_B' < 371897/2322432 < 0.160133 and f_A' >= 0.231049, margin > 0.0709.
+    assert fb_small_ub == Fraction(371897, 2322432)
+    assert fb_small_ub < Fraction(160133, 1000000)
+    # Tail of the termwise bound: sum_{n>=4} (2n-1) a^(2n-3) = a^5 (7 - 5 a^2) / (1 - a^2)^2 <= 7 a^5 / (1 - a^2)^2.
+    assert a0 ** 5 * (Fraction(7, 1) - Fraction(5, 1) * a0 ** 2) / (Fraction(1, 1) - a0 ** 2) ** 2 <= Fraction(7, 1) * (a0 ** 5) / ((Fraction(1, 1) - a0 ** 2) ** 2)
+    assert min_small_a_fAp > q_to_arb(Fraction(231049, 1000000))
+    assert arb_lower_positive(min_small_a_fAp - q_to_arb(fb_small_ub) - q_to_arb(Fraction(709, 10000)))
 
     # Part (b): Certified 3D FLINT-Arb box cover of f_A'(r, a) - g_1'(th, a) > 0
-    # on (a, r, th) in [1/8, 108/100] x [184/100, 2] x [96/100, 1]
+    # on (a, r, th) in [1/8, 110/100] x [184/100, 2] x [96/100, 1]
     n_a, n_r, n_th = 128, 4, 4
     K_terms = 20
     min_gap_3d = arb(100)
@@ -362,9 +370,11 @@ def cert_3_nazarov_podkorytov_single_crossing() -> dict:
                 min_gap_3d = gap_lo
 
     assert arb_lower_positive(min_gap_3d - q_to_arb(Fraction(5, 100)))
+    # Paper (Lemma 4.2 Step 2 and Appendix A.3): certified gap >= 0.091822.
+    assert arb_lower_positive(min_gap_3d - q_to_arb(Fraction(91822, 1000000)))
 
     # Part (c): Certified 2D box cover of 5-term alternating upper bound R_{1, r}^{ub}(a) < 1
-    # on [108/100, 156/100] x [184/100, 2]
+    # on [110/100, 156/100] x [184/100, 2]
     max_R1_ub = arb(0)
     a2_start, a2_end = Fraction(110, 100), Fraction(156, 100)
     n_a2, n_r2 = 192, 8
@@ -395,11 +405,15 @@ def cert_3_nazarov_podkorytov_single_crossing() -> dict:
                 max_R1_ub = r1_hi
 
     assert arb_upper_less_than(max_R1_ub, q_to_arb(Fraction(999, 1000)))
+    # Paper (Lemma 4.2 Step 3 and Appendix A.3): certified box enclosure <= 0.997598.
+    assert arb_upper_less_than(max_R1_ub, q_to_arb(Fraction(997598, 1000000)))
 
     # Part (d): Analytic boundary check on a in [156/100, pi/2)
     eps_max = pi / arb(2) - q_to_arb(Fraction(156, 100))
     assert arb_lower_positive(eps_max)
     assert arb_upper_less_than(eps_max, q_to_arb(Fraction(12, 1000)))
+    # Paper (Lemma 4.2 Step 3): eps_max < 0.011.
+    assert arb_upper_less_than(eps_max, q_to_arb(Fraction(11, 1000)))
     assert arb_upper_less_than(eps_max, pi / (arb(2) * arb(1).exp()))
     r_full = iv_from_q(Fraction(184, 100), Fraction(2, 1))
     a_min_tail = q_to_arb(Fraction(156, 100))
@@ -410,6 +424,8 @@ def cert_3_nazarov_podkorytov_single_crossing() -> dict:
     assert arb_lower_positive(tail_factor - arb(1))
     R1_tail_ub = C_tail * eps_max * tail_factor
     assert arb_upper_less_than(R1_tail_ub, q_to_arb(Fraction(2, 10)))
+    # Paper (Lemma 4.2 Step 3 and Appendix A.3): tail bound <= 0.142268.
+    assert arb_upper_less_than(R1_tail_ub, q_to_arb(Fraction(142268, 1000000)))
 
     return {
         "C3_status": "PASS",
@@ -425,7 +441,7 @@ def cert_4_counterexamples_and_boundaries() -> dict:
     """
     Certificate C4 (FLINT-Arb):
     - Exact r = 3 finite-n breakdown of {1, inf}-dichotomy at p = 1/4.
-    - Exact r = 3/2, p = 1/10 witness where ||X1||_r < (2pq)^(1/r - 1/2) < ||Z||_r.
+    - Exact r = 3/2, p = 1/50 witness where ||X1||_r^r < (2pq)^(1 - r/2) < ||Z||_r^r.
     """
     pi = arb.pi()
     p = q_to_arb(Fraction(1, 4))
