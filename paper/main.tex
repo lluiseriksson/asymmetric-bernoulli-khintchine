@@ -39,7 +39,12 @@
 \maketitle
 
 \begin{abstract}
-We determine exact sharp constants, extremizer classifications, and phase transitions for several regimes of the asymmetric (biased) Bernoulli Khintchine and Khinchine-Kahane inequalities, extending the classical symmetric Rademacher theory of Szarek (1976), Haagerup (1981), Lata\l{}a and Oleszkiewicz (1994), and Nazarov and Podkorytov (2000) to the nonsymmetric framework initiated by Oleszkiewicz (2003). For $p \in (0, 1/2]$, $q = 1 - p$, and i.i.d.\ standardized asymmetric Bernoulli random variables $X_i$ taking values $\sqrt{q/p}$ with probability $p$ and $-\sqrt{p/q}$ with probability $q$, we establish four main theorems. First, for every $r \in (0, 1]$ and every $p \in (0, 1/2]$, the global sharp lower Khintchine constant is $A_r(p) = (2pq)^{1/r - 1/2} = \|(X_1 - X_2)/\sqrt{2}\|_r$; when $p < 1/2$, equality holds if and only if the weight vector is an antisymmetric two-point pair $a = \pm(e_i - e_j)/\sqrt{2}$, breaking the sign symmetry of the Rademacher case. Second, via classical spherical-averaging and $s$-stable transference combined with Theorem~1, the same sharp constant $(2pq)^{1/r - 1/2}$ holds in every real or complex Hilbert space for $r \in (0, 1]$ with rank-one antisymmetric rigidity, and the sharp $L_1$-$L_2$ Khinchine-Kahane constant equals $(2pq)^{-1/2}$ in every real or complex subspace of $L_s(\mu)$ ($1 \le s \le 2$); moreover, for every nontrivial normed space $B$ and every fixed number of summands $n \ge 2$, $\lim_{p \to 0^+} \sqrt{p}\,C_{2,1}^{B,n}(p) = 1/\sqrt{2}$ (with an error depending on $n$), while the sharp $n = 1$ affine-offset ratio equals $p^{-1/2} > (2pq)^{-1/2}$ for all $p < 1/2$. Third, under the sub-critical constraint $\max_j |a_j| \le 1/\sqrt{2}$, we determine the exact sharp lower constant $\min((2pq)^{1/r - 1/2}, \|Z\|_r)$ across all $(p, r) \in (0, 1/2] \times (0, 2)$ via convex-secant monotonicity and a certified Nazarov-Podkorytov single-crossing lemma, proving an exact Gaussian extinction threshold $p_* = (1 - \sqrt{1 - 4 e^{\gamma - 2}})/2 \approx 0.405353$ below which the Gaussian regime vanishes identically on $(0, 2)$. Fourth, for upper moments $r > 2$, we record the elementary $L_4$-$L_2$ transition at $p_4 = (1 - 1/\sqrt{3})/2$, prove the exact $L_6$-$L_2$ Gaussian optimality boundary $p_6 = (1 - \sqrt{3/13})/2 \approx 0.259808$, establish the exact critical value $B_6(p_4) = 19^{1/6}$ attained if and only if $a$ is a permutation of $\pm(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots)$ or $\pm(1/\sqrt{3}, 1/\sqrt{3}, 1/\sqrt{3}, 0, \dots)$, and prove strict finite-$n$ breakdown of the $\{1, \infty\}$ extremality dichotomy for both $r = 6$ (via symmetric sums) and $r = 3$ (via antisymmetric pairs). Complete enclosures for the interval-certified step of Lemma~4.2 are given in Appendix~A, and the exact integer-polynomial statements checked in pure \texttt{Init}-only Lean~4.36.0 are listed in Appendix~B.
+We establish exact sharp constants, extremizer classifications, and phase transitions in four regimes of the asymmetric (biased) Bernoulli Khintchine and Khinchine-Kahane inequalities, extending the classical symmetric Rademacher theory of Szarek (1976), Haagerup (1981), Lata\l{}a and Oleszkiewicz (1994), and Nazarov and Podkorytov (2000) to the biased setting of Oleszkiewicz (2003). For $p \in (0, 1/2]$, $q = 1 - p$, and i.i.d.\ standardized asymmetric Bernoulli variables $X_i \in \{\sqrt{q/p}, -\sqrt{p/q}\}$ with $\Prob(X_i = \sqrt{q/p}) = p$:
+(1)~for every $r \in (0, 1]$ and $p \in (0, 1/2]$, the global sharp lower constant is $A_r(p) = (2pq)^{1/r - 1/2} = \|(X_1 - X_2)/\sqrt{2}\|_r$, attained for $p < 1/2$ if and only if $a = \pm(e_i - e_j)/\sqrt{2}$;
+(2)~via spherical averaging and $s$-stable transference, the same constant holds in every real or complex Hilbert space ($0 < r \le 1$) with rank-one antisymmetric rigidity, the sharp $L_1$-$L_2$ Khinchine-Kahane constant equals $(2pq)^{-1/2}$ in every subspace of $L_s(\mu)$ ($1 \le s \le 2$), and for every nontrivial normed space $B$ and fixed $n \ge 2$ one has $\lim_{p \to 0^+} \sqrt{p}\,C_{2,1}^{B,n}(p) = 1/\sqrt{2}$;
+(3)~under the sub-critical constraint $\max_j |a_j| \le 1/\sqrt{2}$, convex-secant monotonicity in $\theta = 4pq$ combined with a certified Nazarov-Podkorytov single-crossing lemma yields the sharp lower constant $\min((2pq)^{1/r - 1/2}, \|Z\|_r)$ across all $(p, r) \in (0, 1/2] \times (0, 2)$, whose Gaussian regime vanishes for $p \le p_* = (1 - \sqrt{1 - 4 e^{\gamma - 2}})/2 \approx 0.405353$;
+(4)~for $r > 2$, we record the elementary $L_4$-$L_2$ transition at $p_4 = (1 - 1/\sqrt{3})/2$, prove the exact $L_6$-$L_2$ Gaussian optimality boundary $p_6 = (1 - \sqrt{3/13})/2 \approx 0.259808$, establish the exact critical value $B_6(p_4) = 19^{1/6}$ attained iff $a$ is a permutation of $\pm(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots)$ or $\pm(1/\sqrt{3}, 1/\sqrt{3}, 1/\sqrt{3}, 0, \dots)$, and prove strict finite-$n$ breakdown of the $\{1, \infty\}$ extremality dichotomy for $r = 6$ and $r = 3$.
+Appendix~A details all enclosures for the FLINT-Arb step of Lemma~4.2, and Appendix~B lists the auxiliary integer-polynomial identities checked in Lean~4.36.0.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -60,9 +65,9 @@ so that $\E[X_i] = 0$ and $\operatorname{Var}(X_i) = 1$. For any weight vector $
   A_r(p) := \inf_{n \ge 1,\; a \in \Sphere^{n-1}} \|S(a)\|_r \quad (0 < r < 2), \qquad
   B_r(p) := \sup_{n \ge 1,\; a \in \Sphere^{n-1}} \|S(a)\|_r \quad (r > 2),
 \]
-where $\|W\|_r := (\E|W|^r)^{1/r}$. In his 2003 paper, Oleszkiewicz \cite{Oleszkiewicz2003} derived the optimal hypercontractivity constant for the biased two-point space and used it to establish nonsymmetric Khinchine-Kahane inequalities with constants optimal up to universal factors (building on Lata\l{}a's moment estimates \cite{Latala1997}). More recently, Ivanisvili and Stone \cite{IvanisviliStone2024} obtained quantitative improvements to the Cauchy-Schwarz gap between $L^1$ and $L^2$ norms using higher moments, with applications to biased Bernoulli sums, without determining exact Khintchine constants.
+where $\|W\|_r := (\E|W|^r)^{1/r}$. In \cite[Theorem~2.1 and Section~3]{Oleszkiewicz2003}, Oleszkiewicz determined the sharp hypercontractivity exponent for biased two-point spaces and deduced nonsymmetric Khinchine-Kahane inequalities with constants optimal up to universal factors (building on Lata\l{}a's moment estimates \cite{Latala1997}). More recently, Ivanisvili and Stone \cite{IvanisviliStone2024} sharpened the Cauchy-Schwarz gap between $L^1$ and $L^2$ norms using higher moments, with applications to biased Bernoulli sums. Despite this literature on biased hypercontractivity and discrete Khinchin-type inequalities \cite{Latala1997, Oleszkiewicz2003, HavrillaTkocz2021, HavrillaNayarTkocz2023, IvanisviliStone2024}, to our knowledge the exact constants $A_r(p)$ for $0 < r \le 1$, the sub-critical phase diagram on $(0, 1/2] \times (0, 2)$, and the critical value $B_6(p_4) = 19^{1/6}$ have not previously appeared.
 
-In this paper, we determine the exact sharp constants in four concrete regimes while delineating precisely what remains open (global $A_r(p)$ for $r \in (1, 2)$, general $B_r(p)$ for $r > 2$, and general Banach spaces beyond $L_s(\mu)$ for $1 \le s \le 2$; see Conjectures~\ref{conj:global-r-1-2} and~\ref{conj:banach}). Our results uncover three phenomena absent in the symmetric case $p = 1/2$: \emph{antisymmetric uniqueness}, \emph{exact Gaussian extinction}, and \emph{skewness-driven finite-dimensional symmetry breaking}.
+In this paper, we determine the exact sharp constants in four concrete regimes while delineating precisely what remains open (global $A_r(p)$ for $r \in (1, 2)$, general $B_r(p)$ for $r > 2$, and general Banach spaces beyond $L_s(\mu)$ for $1 \le s \le 2$; see Conjectures~\ref{conj:global-r-1-2} and~\ref{conj:banach}). The main analytical engines are convex-secant monotonicity in $\theta := 4pq$, a global concave-parabola minorant for $\max_j |a_j| > 1/\sqrt{2}$, a certified Nazarov-Podkorytov single-crossing lemma across the Gaussian band, and a Lagrange-multiplier / sum-of-squares classification at $r = 6$, $p = p_4$.
 
 \begin{theorem}[Global Sharp Asymmetric Khintchine Inequality for $0 < r \le 1$]\label{thm:global-r-le-1}
 For every $p \in (0, 1/2]$ and every $r \in (0, 1]$,
@@ -76,11 +81,11 @@ Moreover, the extremizers are completely classified:
 \end{enumerate}
 \end{theorem}
 
-The proof of Theorem~\ref{thm:global-r-le-1} splits at $\max_j |a_j| = 1/\sqrt{2}$ and requires no new numerical assistance beyond the classical $\theta = 1$ bound of Haagerup \cite{Haagerup1981} and Nazarov and Podkorytov \cite{NazarovPodkorytov2000}: for $\max_j |a_j| \le 1/\sqrt{2}$, the exact characteristic-function modulus $|\varphi_p(t)| = \sqrt{1 - \theta\sin^2(t/(2\sqrt{pq}))}$ (with $\theta := 4pq \in (0, 1]$) combines with weighted AM-GM and convex-secant monotonicity in $\theta$ to reduce every $p \in (0, 1/2)$ strictly to $\theta = 1$; for $\max_j |a_j| > 1/\sqrt{2}$, a global concave-parabola minorant gives an elementary variance-based lower bound strictly exceeding $(2pq)^{1 - r/2}$.
+The proof of Theorem~\ref{thm:global-r-le-1} is self-contained and splits at $\max_j |a_j| = 1/\sqrt{2}$: for $\max_j |a_j| \le 1/\sqrt{2}$, the exact characteristic-function modulus $|\varphi_p(t)| = \sqrt{1 - \theta\sin^2(t/(2\sqrt{pq}))}$ ($\theta := 4pq \in (0, 1]$) combines with weighted AM-GM, convex-secant monotonicity in $\theta$, the $\theta = 1$ single-crossing bound at $r_0(1/2)$ (Lemma~\ref{lem:np-single-crossing}), and H\"older's inequality (following Haagerup \cite[Lemma~2.14 and Proposition~2.15]{Haagerup1981}) to yield both the sharp constant and exact uniqueness for all $p \in (0, 1/2]$ and $r \in (0, r_0(1/2)]$ (at $r = 1$, Haagerup's exact Gamma formula \cite[Lemma~1.4]{Haagerup1981} makes the proof entirely computer-free); for $\max_j |a_j| > 1/\sqrt{2}$ and $r \in (0, 1]$, a global concave-parabola minorant gives an elementary variance-based lower bound strictly exceeding $(2pq)^{1 - r/2}$.
 
-Next, we record the vector-valued consequences and Banach-space endpoint behavior. For a nontrivial normed space $(B, \|\cdot\|)$ over $\K \in \{\R, \C\}$, an integer $n \ge 1$, and $p \in (0, 1/2]$, let $C_{2,1}^{B,n}(p)$ be the smallest constant such that $(\E\|\sum_{i=1}^n X_i v_i\|_B^2)^{1/2} \le C_{2,1}^{B,n}(p)\,\E\|\sum_{i=1}^n X_i v_i\|_B$ for all $v_1, \dots, v_n \in B$, and set $C_{2,1}^B(p) := \sup_{n \ge 1} C_{2,1}^{B,n}(p)$. Parts~(a) and~(b) follow from Theorem~\ref{thm:global-r-le-1} by standard spherical-averaging and $s$-stable transference (with new rank-one antisymmetric rigidity for $p < 1/2$), whereas Parts~(c) and~(d) establish exact small-bias and affine-offset behavior in arbitrary normed spaces.
+Next, we record the vector-valued consequences and fixed-dimension Banach-space asymptotics. For a nontrivial normed space $(B, \|\cdot\|)$ over $\K \in \{\R, \C\}$, an integer $n \ge 1$, and $p \in (0, 1/2]$, let $C_{2,1}^{B,n}(p)$ be the smallest constant such that $(\E\|\sum_{i=1}^n X_i v_i\|_B^2)^{1/2} \le C_{2,1}^{B,n}(p)\,\E\|\sum_{i=1}^n X_i v_i\|_B$ for all $v_1, \dots, v_n \in B$, and set $C_{2,1}^B(p) := \sup_{n \ge 1} C_{2,1}^{B,n}(p)$. Parts~(a) and~(b) follow from Theorem~\ref{thm:global-r-le-1} by standard spherical-averaging and $s$-stable transference (with rank-one antisymmetric rigidity for $p < 1/2$), whereas Part~(c) establishes the fixed-dimension small-bias limit in arbitrary normed spaces.
 
-\begin{theorem}[Hilbert Spaces, $L_s(\mu)$ Spaces, and Banach-Space Endpoints]\label{thm:vector-valued}
+\begin{theorem}[Hilbert Spaces, $L_s(\mu)$ Spaces, and Fixed-Dimension Banach Limit]\label{thm:vector-valued}
 Let $p \in (0, 1/2]$ and $q = 1 - p$.
 \begin{enumerate}[label=(\alph*),nosep]
   \item \emph{Hilbert spaces (all $r \in (0, 1]$):} For every real or complex Hilbert space $H$ and all $v_1, \dots, v_n \in H$,
@@ -96,16 +101,15 @@ Let $p \in (0, 1/2]$ and $q = 1 - p$.
   \[
     \lim_{p \to 0^+} \sqrt{p}\,C_{2,1}^{B,n}(p) = \frac{1}{\sqrt{2}}.
   \]
-  \item \emph{Sharp $n = 1$ affine-offset ratio:} For every nontrivial normed space $(B, \|\cdot\|)$,
-  \[
-    \sup_{v_0, v_1 \in B,\; \|v_0 + X_1 v_1\|_2 > 0} \frac{\big(\E\|v_0 + X_1 v_1\|_B^2\big)^{1/2}}{\E\|v_0 + X_1 v_1\|_B} = \frac{1}{\sqrt{p}} > \frac{1}{\sqrt{2pq}} \qquad \forall p \in (0, 1/2),
-  \]
-  attained when $v_0 = \sqrt{p/q}\,v_1 \ne 0$.
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Limitation on fixed-$n$ asymptotics and naive affine induction]\label{rem:banach-caveats}
-In Theorem~\ref{thm:vector-valued}(c), the error terms in our proof grow with $n$, so the fixed-$n$ limit does not immediately imply $\lim_{p \to 0^+} \sqrt{p}\,C_{2,1}^B(p) = 1/\sqrt{2}$ uniformly over $n$. In Part~(d), the strict inequality $p^{-1/2} > (2pq)^{-1/2}$ shows that the naive affine strengthening $\big(\E\|v_0 + \sum_{i=1}^n X_i v_i\|_B^2\big)^{1/2} \le (2pq)^{-1/2}\,\E\|v_0 + \sum_{i=1}^n X_i v_i\|_B$ fails already at $n = 1$ for every $p < 1/2$, unlike the symmetric case $p = 1/2$ where $p^{-1/2} = (2pq)^{-1/2} = \sqrt{2}$ and Lata\l{}a and Oleszkiewicz \cite{LatalaOleszkiewicz1994} closed the induction via a two-point inequality; modified inductive schemes with stronger hypotheses or different test functions remain open.
+\begin{remark}[Fixed-$n$ caveat and $n = 1$ affine-offset observation]\label{rem:banach-caveats}
+In Theorem~\ref{thm:vector-valued}(c), the error terms in our proof grow with $n$, so the fixed-$n$ limit does not immediately imply $\lim_{p \to 0^+} \sqrt{p}\,C_{2,1}^B(p) = 1/\sqrt{2}$ uniformly over $n$. Furthermore, for any nontrivial normed space $(B, \|\cdot\|)$ and any $v_0, v_1 \in B$, setting $\alpha_0 := \|v_0 + \sqrt{q/p}\,v_1\|_B$ and $\beta_0 := \|v_0 - \sqrt{p/q}\,v_1\|_B$ gives, since $p \le q$,
+\[
+  p\,\E\|v_0 + X_1 v_1\|_B^2 = p(p\alpha_0^2 + q\beta_0^2) \le (p\alpha_0 + q\beta_0)^2 = \big(\E\|v_0 + X_1 v_1\|_B\big)^2,
+\]
+with equality at $v_0 = \sqrt{p/q}\,v_1 \ne 0$ ($\beta_0 = 0$). Hence the sharp $n = 1$ affine-offset ratio equals $p^{-1/2} > (2pq)^{-1/2}$ strictly for every $p \in (0, 1/2)$ (integer check in Appendix~\ref{app:lean-scope}). Thus the naive affine strengthening $\big(\E\|v_0 + \sum_{i=1}^n X_i v_i\|_B^2\big)^{1/2} \le (2pq)^{-1/2}\,\E\|v_0 + \sum_{i=1}^n X_i v_i\|_B$ fails already at $n = 1$ for $p < 1/2$, unlike the symmetric case $p = 1/2$ where $p^{-1/2} = (2pq)^{-1/2} = \sqrt{2}$ and Lata\l{}a and Oleszkiewicz \cite{LatalaOleszkiewicz1994} closed the induction via a two-point inequality; modified inductive schemes remain open.
 \end{remark}
 
 For $r \in (1, 2)$, the symmetric phase transition at $r_0(1/2) \approx 1.847416$ persists only in a narrow band of biases near $1/2$ and then disappears completely.
@@ -127,7 +131,7 @@ and the lower bound \eqref{eq:subcritical-sharp} is sharp for every $(p, r) \in 
 \end{theorem}
 
 \begin{remark}[Hilbert-space transfer and super-critical third phase]\label{rem:three-phase}
-If $v_1, \dots, v_n$ in a real Hilbert space $H$ satisfy the operator inequality $2 v_j \otimes v_j \preceq A := \sum_{k=1}^n v_k \otimes v_k$ for all $j$, then for every unit vector $u \in \Sphere^{d-1}$ with $\langle A u, u\rangle > 0$, the normalized projection weights $a_j(u) := \langle v_j, u\rangle / \langle A u, u\rangle^{1/2}$ satisfy $a_j(u)^2 \le 1/2$. Applying \eqref{eq:subcritical-sharp} for each $u$ and integrating over $\Sphere^{d-1}$ using concavity of $t \mapsto t^{r/2}$ ($0 < r < 2$) as in \eqref{eq:simplex-concavity} transfers \eqref{eq:subcritical-sharp} directly to $H$. Without the constraint $\max_j |a_j| \le 1/\sqrt{2}$, a third phase emerges for $r \in (1, 2)$ and small $p$: by Proposition~\ref{prop:third-phase}, $\|X_1\|_r < (2pq)^{1/r - 1/2}$ holds if and only if $p^{r-1} + (1 - p)^{r-1} < 2^{1 - r/2}$, which occurs precisely when $p < p_{\mathrm{ent}} \approx 0.110028$ and $r \in (r_1(p), 2)$.
+Suppose $v_1, \dots, v_n$ in a real Hilbert space $H$ satisfy $\sum_{j=1}^n \|v_j\|_H^2 = 1$ (by scaling) and the operator inequality $2 v_j \otimes v_j \preceq \Lambda := \sum_{k=1}^n v_k \otimes v_k$ for all $j$. Restricting to the finite-dimensional span $H_0 := \operatorname{span}\{v_1, \dots, v_n\} \cong \R^d$ ($1 \le d \le n$) with $\operatorname{tr}(\Lambda) = 1$, on the set $\{\xi \in \Sphere^{d-1} : \langle \Lambda\xi, \xi\rangle = 0\}$ we have $\langle v_j, \xi\rangle = 0$ for every $j$, so $\E|\langle S, \xi\rangle|^r = 0 = \langle \Lambda\xi, \xi\rangle^{r/2}$; on $\{\xi \in \Sphere^{d-1} : \langle \Lambda\xi, \xi\rangle > 0\}$, the normalized weights $a_j(\xi) := \langle v_j, \xi\rangle / \langle \Lambda\xi, \xi\rangle^{1/2}$ satisfy $a_j(\xi)^2 \le 1/2$, so \eqref{eq:subcritical-sharp} gives $\E|\langle S, \xi\rangle|^r \ge \min((2pq)^{1-r/2}, \|Z\|_r^r)\langle \Lambda\xi, \xi\rangle^{r/2}$. Integrating over $\Sphere^{d-1}$ and applying concavity of $t \mapsto t^{r/2}$ ($0 < r < 2$) as in \eqref{eq:simplex-concavity} transfers \eqref{eq:subcritical-sharp} directly to $H$. Without the constraint $\max_j |a_j| \le 1/\sqrt{2}$, a third phase emerges for $r \in (1, 2)$ and small $p$: by Proposition~\ref{prop:third-phase}, $\|X_1\|_r < (2pq)^{1/r - 1/2}$ holds if and only if $p^{r-1} + (1 - p)^{r-1} < 2^{1 - r/2}$, which occurs precisely when $p < p_{\mathrm{ent}} \approx 0.110028$ and $r \in (r_1(p), 2)$.
 \end{remark}
 
 Finally, we analyze upper Khintchine constants $B_r(p)$ for $r > 2$. In the symmetric case $p = 1/2$, Haagerup \cite{Haagerup1981} proved $B_r(1/2) = \|Z\|_r$ for all $r \ge 2$, and for general $p$ a natural guess is the binary $\{1, \infty\}$ dichotomy $B_r(p) = \max(\|X_1\|_r, \|Z\|_r)$. While the elementary quartic cumulant identity shows that $r = 4$ obeys this dichotomy with a sharp transition at $p_4$, we prove that the dichotomy fails strictly at $r = 6$ and $r = 3$, driven by positive skewness $\kappa_3 = (q - p)/\sqrt{pq} > 0$, and we determine both the exact $L_6$-$L_2$ Gaussian optimality boundary $p_6$ and the exact critical value $B_6(p_4) = 19^{1/6}$.
@@ -154,7 +158,7 @@ characterized respectively by $pq = 1/6$, $pq = 5/26$, and $pq = 1/10$.
   attained if and only if $a$ is a coordinate permutation of $\pm(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots)$ or of $\pm(1/\sqrt{3}, 1/\sqrt{3}, 1/\sqrt{3}, 0, \dots)$.
   \item \emph{Strict finite-$n$ breakdown of the $\{1, \infty\}$-dichotomy:}
   \begin{itemize}[nosep]
-    \item For $r = 6$ and every $p \in (p_6^{\mathrm{low}}, p_6)$, there exists a finite symmetric equal-weight sum $n^{-1/2}\sum_{i=1}^n X_i$ (taking $n = 2$ whenever $u = (pq)^{-1} \in (4\sqrt{15} - 10, 10)$, and sufficiently large finite $n$ whenever $u \in (26/5, 4\sqrt{15} - 10]$) that strictly exceeds $\max(\|X_1\|_6, \|Z\|_6)$.
+    \item For $r = 6$ and every $p \in (p_6^{\mathrm{low}}, p_6)$, there exists a finite symmetric equal-weight sum $n^{-1/2}\sum_{i=1}^n X_i$ (taking $n = 2$ whenever $\rho := (pq)^{-1} \in (4\sqrt{15} - 10, 10)$, and sufficiently large finite $n$ whenever $\rho \in (26/5, 4\sqrt{15} - 10]$) that strictly exceeds $\max(\|X_1\|_6, \|Z\|_6)$.
     \item For $r = 3$ and every $p \in (p_3^{\mathrm{lo}}, p_3^{\mathrm{hi}})$, where
     \[
       p_3^{\mathrm{lo}} := \frac{1 - \sqrt{\sqrt{2} - 1}}{2} \approx 0.178203, \qquad
@@ -236,30 +240,36 @@ For every $m \ge 1$ and $x = \sin^2 v \in (0, 1]$, the function $\psi(u) := (1 -
 is non-increasing on $\theta \in (0, 1]$, and strictly decreasing whenever $m > 1$ and $x > 0$. Integrating against the positive measure $v^{-(r+1)}\,dv$ preserves both weak and strict monotonicity.
 \end{proof}
 
-\begin{corollary}[Sub-Critical Proof of Theorem~\ref{thm:global-r-le-1}]\label{cor:subcrit-r-le-1}
-For all $p \in (0, 1/2]$, all $r \in (0, r_0(1/2)]$, and all $a \in \Sphere^{n-1}$ with $\max_j |a_j| \le 1/\sqrt{2}$, we have $\E|S(a)|^r \ge (2pq)^{1 - r/2}$. Moreover, if $r \in (0, r_0(1/2))$, then equality holds if and only if $a = \pm(e_i - e_j)/\sqrt{2}$ (for $p < 1/2$) or $a = (\pm e_i \pm e_j)/\sqrt{2}$ (for $p = 1/2$).
+\begin{corollary}[Sub-Critical Lower Bound and Uniqueness on {$(0, r_0(1/2)]$}]\label{cor:subcrit-r-le-1}
+For all $p \in (0, 1/2]$, all $r \in (0, r_0(1/2)]$, and all $a \in \Sphere^{n-1}$ with $\max_j |a_j| \le 1/\sqrt{2}$, we have $\E|S(a)|^r \ge (2pq)^{1 - r/2}$. Moreover, equality holds if and only if $a = \pm(e_i - e_j)/\sqrt{2}$ (for $p < 1/2$) or $a = (\pm e_i \pm e_j)/\sqrt{2}$ (for $p = 1/2$).
 \end{corollary}
 
 \begin{proof}
-At $p = 1/2$ ($\theta = 1$), setting $u = 1/s = 2m \ge 2$ in \eqref{eq:Fpr-def} gives
+Write $r_0 := r_0(1/2) \in [1.847416, 1.847417] \subset [184/100, 2)$ (Certificate~C2). First consider $r = r_0$. By Lemma~\ref{lem:np-single-crossing} (proved independently in Section~\ref{sec:subcritical} using only calculus and Certificate~C3, with no dependence on Sections~2 or~3) applied at $\theta = 1$ and $r = r_0$, there exists a unique $y_* \in (0, 1)$ such that $\Delta_{1, r_0}(y) < 0$ on $(0, y_*)$ and $\Delta_{1, r_0}(y) > 0$ on $(y_*, 1)$. Since $F_{1/2, r_0}(1/2) = 2^{r_0/2 - 1} = \|Z\|_{r_0}^{r_0}$ by definition of $r_0$, \eqref{eq:F-minus-Z} and \eqref{eq:np-rep} at $m = 1$ give $\int_0^1 \Delta_{1, r_0}(y)\,dy = 0$. Hence, for every $m > 1$ (i.e.\ $s = 1/(2m) \in (0, 1/2)$),
 \[
-  F_{1/2, r}(1/u) = c_r \int_0^\infty \frac{1 - |\cos(t/\sqrt{u})|^u}{t^{r+1}}\,dt,
+  \int_0^1 y^{m-1}\Delta_{1, r_0}(y)\,dy = \int_0^1 \big(y^{m-1} - y_*^{m-1}\big)\Delta_{1, r_0}(y)\,dy > 0,
 \]
-which coincides identically with Haagerup's auxiliary function $F_r(u)$ in \cite[Sections~1 and~3, pp.~234-248]{Haagerup1981} (and with the integral analyzed in Nazarov and Podkorytov \cite[Section~3, pp.~255-260]{NazarovPodkorytov2000}). By \cite[Theorem~1.1 and Section~3]{Haagerup1981} (see also \cite[Section~3]{NazarovPodkorytov2000}), one has
-\[
-  F_{1/2, r}(s) \ge F_{1/2, r}(1/2) = 2^{r/2 - 1}, \qquad \text{i.e., } \Psi_{r, m}(1) \ge 1,
-\]
-for all $s \in (0, 1/2]$ and all $r \in (0, r_0(1/2)]$. For any $p \in (0, 1/2)$ ($\theta = 4pq < 1$), Lemma~\ref{lem:secant-mono} immediately gives $\Psi_{r, m}(\theta) \ge \Psi_{r, m}(1) \ge 1$, with \emph{strict} inequality $\Psi_{r, m}(\theta) > \Psi_{r, m}(1) \ge 1$ for every $s \in (0, 1/2)$ ($m > 1$) purely from the strict convexity in Lemma~\ref{lem:secant-mono}. Combining with \eqref{eq:fourier-amgm} yields $\E|S(a)|^r \ge (2pq)^{1 - r/2}$.
+because the integrand is strictly positive on $(0, 1) \setminus \{y_*\}$. Thus $F_{1/2, r_0}(s) > F_{1/2, r_0}(1/2) = 2^{r_0/2 - 1}$, i.e.\ $\Psi_{r_0, m}(1) > 1$, strictly for all $s \in (0, 1/2)$ (note that the non-strict inequality $F_{1/2, r_0}(s) \ge F_{1/2, r_0}(1/2)$ is also Haagerup \cite[Lemma~2.11]{Haagerup1981}).
 
-For equality when $p \in (0, 1/2)$ and $r \in (0, r_0(1/2)]$: strictness of $\Psi_{r, m}(\theta) > 1$ for $s < 1/2$ forces every nonzero coordinate to satisfy $a_j^2 = 1/2$, so exactly two coordinates $a_i, a_j$ are nonzero with $|a_i| = |a_j| = 1/\sqrt{2}$. Furthermore, equality in the first step of Lemma~\ref{lem:charfun} requires $\operatorname{Re}(\varphi_p(a_i t)\varphi_p(a_j t)) = |\varphi_p(a_i t)|\,|\varphi_p(a_j t)|$ for almost every $t > 0$. If $a_i = -a_j$, then $\varphi_p(a_i t)\varphi_p(a_j t) = |\varphi_p(t/\sqrt{2})|^2 \ge 0$ identically, giving equality. If $a_i = a_j$, then $\varphi_p(t) = 1 - \frac{1}{2}t^2 - i\frac{\kappa_3}{6}t^3 + O(t^4)$ with $\kappa_3 = (q - p)/\sqrt{pq} > 0$, so
+For any $p \in (0, 1/2]$ ($\theta = 4pq \in (0, 1]$) and any $s \in (0, 1/2)$, Lemma~\ref{lem:secant-mono} gives $\Psi_{r_0, m}(\theta) \ge \Psi_{r_0, m}(1) > 1$, while $\Psi_{r_0, 1}(\theta) = 1$. Substituting into \eqref{eq:fourier-amgm} yields $\E|S(a)|^{r_0} \ge (2pq)^{1 - r_0/2}$, with equality only if every nonzero coordinate satisfies $a_j^2 = 1/2$ (so exactly two coordinates $a_i, a_j$ are nonzero with $|a_i| = |a_j| = 1/\sqrt{2}$) and $\operatorname{Re}(\varphi_p(a_i t)\varphi_p(a_j t)) = |\varphi_p(a_i t)|\,|\varphi_p(a_j t)|$ for almost every $t > 0$. If $a_i = -a_j$, then $\varphi_p(a_i t)\varphi_p(a_j t) = |\varphi_p(t/\sqrt{2})|^2 \ge 0$ identically, giving equality for all $p \in (0, 1/2]$. If $a_i = a_j$ and $p = 1/2$, then $\varphi_{1/2}(t/\sqrt{2})^2 = \cos^2(t/\sqrt{2}) \ge 0$, also giving equality. If $a_i = a_j$ and $p \in (0, 1/2)$, then $\varphi_p(t) = 1 - \frac{1}{2}t^2 - i\frac{\kappa_3}{6}t^3 + O(t^4)$ with $\kappa_3 = (q - p)/\sqrt{pq} > 0$, so
 \[
   \operatorname{Im}\!\left(\varphi_p\!\left(\frac{t}{\sqrt{2}}\right)^2\right)
   = 2\operatorname{Re}\varphi_p\!\left(\frac{t}{\sqrt{2}}\right)\operatorname{Im}\varphi_p\!\left(\frac{t}{\sqrt{2}}\right)
   = -\frac{\kappa_3}{6\sqrt{2}}\,t^3 + O(t^5) \ne 0
 \]
-for small $t > 0$; thus $\operatorname{Re}(\varphi_p(t/\sqrt{2})^2) < |\varphi_p(t/\sqrt{2})|^2$ on a set of positive measure, yielding strict inequality.
+for small $t > 0$; thus $\operatorname{Re}(\varphi_p(t/\sqrt{2})^2) < |\varphi_p(t/\sqrt{2})|^2$ on a set of positive measure, giving strict inequality. This establishes the claim and exact uniqueness at $r = r_0$.
 
-For equality at $p = 1/2$ and $r \in (0, r_0(1/2))$: this is the classical uniqueness theorem of Haagerup \cite[Theorem~1.1, p.~232]{Haagerup1981} (for $r = 1$, strict monotonicity of $m \mapsto F_{1/2, 1}(1/(2m)) = \sqrt{2/\pi}\,\Gamma(m+1/2)/(\sqrt{m}\Gamma(m))$ also follows directly from the integral representation $\psi(m + 1/2) - \psi(m) = \int_0^\infty \frac{e^{-mt}}{1 + e^{-t/2}}\,dt > \int_0^\infty \frac{1}{2}e^{-mt}\,dt = \frac{1}{2m}$, where $\psi = (\ln\Gamma)'$).
+Finally, for any $r \in (0, r_0)$, write $r_0 = \frac{2 - r_0}{2 - r}\,r + \frac{r_0 - r}{2 - r}\cdot 2$. By H\"older's inequality (log-convexity of $r \mapsto \E|S(a)|^r$, cf.\ Haagerup \cite[Lemma~2.14 and Proposition~2.15]{Haagerup1981}) and $\E[S(a)^2] = 1$,
+\[
+  \E|S(a)|^{r_0} \le \big(\E|S(a)|^r\big)^{\frac{2 - r_0}{2 - r}}\big(\E[S(a)^2]\big)^{\frac{r_0 - r}{2 - r}} = \big(\E|S(a)|^r\big)^{\frac{2 - r_0}{2 - r}},
+\]
+whence
+\[
+  \E|S(a)|^r \ge \big(\E|S(a)|^{r_0}\big)^{\frac{2 - r}{2 - r_0}} \ge \Big((2pq)^{1 - r_0/2}\Big)^{\frac{2 - r}{2 - r_0}} = (2pq)^{1 - r/2}.
+\]
+Equality requires $\E|S(a)|^{r_0} = (2pq)^{1 - r_0/2}$, which occurs if and only if $a = \pm(e_i - e_j)/\sqrt{2}$ ($p < 1/2$) or $a = (\pm e_i \pm e_j)/\sqrt{2}$ ($p = 1/2$); conversely, for those vectors $|S(a)| \in \{0, (2pq)^{-1/2}\}$ attains $\E|S(a)|^r = (2pq)^{1 - r/2}$.
+
+(We note that at $r = 1$, $F_{1/2, 1}(1/(2m)) = \sqrt{2/\pi}\,\Gamma(m+1/2)/(\sqrt{m}\,\Gamma(m))$ is strictly increasing in $m \ge 1$ directly by Haagerup \cite[Lemma~1.4]{Haagerup1981} or via $\psi(m + 1/2) - \psi(m) = \int_0^\infty \frac{e^{-mt}}{1 + e^{-t/2}}\,dt > \frac{1}{2m}$, so the $r = 1$ case of Theorem~\ref{thm:global-r-le-1} and all of Theorem~\ref{thm:vector-valued} require no computer assistance.)
 \end{proof}
 
 \subsection{Global Concave-Parabola Minorant for the Super-Critical Regime}
@@ -311,27 +321,34 @@ Setting $s := a_1^2 \in (1/2, 1]$ and $\phi(s) := 2 s^{r/2} + (1 - r) s^{r/2 - 1
 \section{Proof of Theorem~\ref{thm:vector-valued}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:vector-valued}]
-\textbf{Part (a) (Hilbert spaces).} By restricting to the finite-dimensional real span of $v_1, \dots, v_n$ (identifying a complex Hilbert space isometrically with its underlying real Hilbert space), assume $H = \R^d$ with the Euclidean norm $\|\cdot\|_2$ and $\sum_{i=1}^n \|v_i\|_2^2 = 1$. Let $\sigma$ be the normalized surface measure on $\Sphere^{d-1}$, and set $c_{d, r} := \int_{\Sphere^{d-1}} |u_1|^r\,d\sigma(u) > 0$. By orthogonal invariance of $\sigma$, $\|x\|_2^r = c_{d, r}^{-1} \int_{\Sphere^{d-1}} |\langle x, u\rangle|^r\,d\sigma(u)$ for every $x \in \R^d$. Applying Tonelli's theorem and Theorem~\ref{thm:global-r-le-1} to each scalar projection $\langle S, u\rangle = \sum_{i=1}^n \langle v_i, u\rangle X_i$ gives
+\textbf{Part (a) (Hilbert spaces).} By restricting to the finite-dimensional real span of $v_1, \dots, v_n$ (identifying a complex Hilbert space isometrically with its underlying real Hilbert space), assume $H = \R^d$ with the Euclidean norm $\|\cdot\|_2$ and $\sum_{i=1}^n \|v_i\|_2^2 = 1$ (if all $v_i = 0$ the claim is trivial). Let $\sigma$ be the normalized surface measure on $\Sphere^{d-1}$, and set $\omega_{d, r} := \int_{\Sphere^{d-1}} |\xi_1|^r\,d\sigma(\xi) > 0$. By orthogonal invariance of $\sigma$, $\|x\|_2^r = \omega_{d, r}^{-1} \int_{\Sphere^{d-1}} |\langle x, \xi\rangle|^r\,d\sigma(\xi)$ for every $x \in \R^d$. Applying Tonelli's theorem and Theorem~\ref{thm:global-r-le-1} to each scalar projection $\langle S, \xi\rangle = \sum_{i=1}^n \langle v_i, \xi\rangle X_i$ gives
 \[
   \E\norm{\sum_{i=1}^n X_i v_i}_2^r
-  = \frac{1}{c_{d, r}} \int_{\Sphere^{d-1}} \E\abs{\sum_{i=1}^n \langle v_i, u\rangle X_i}^r d\sigma(u)
-  \ge \frac{(2pq)^{1 - r/2}}{c_{d, r}} \int_{\Sphere^{d-1}} \left(\sum_{i=1}^n \langle v_i, u\rangle^2\right)^{r/2} d\sigma(u).
+  = \frac{1}{\omega_{d, r}} \int_{\Sphere^{d-1}} \E\abs{\sum_{i=1}^n \langle v_i, \xi\rangle X_i}^r d\sigma(\xi)
+  \ge \frac{(2pq)^{1 - r/2}}{\omega_{d, r}} \int_{\Sphere^{d-1}} \left(\sum_{i=1}^n \langle v_i, \xi\rangle^2\right)^{r/2} d\sigma(\xi).
 \]
-Let $A := \sum_{i=1}^n v_i v_i^\top \succeq 0$, so $\operatorname{tr}(A) = \sum_{i=1}^n \|v_i\|_2^2 = 1$. Diagonalizing $A = Q \operatorname{diag}(\lambda_1, \dots, \lambda_d) Q^\top$ with $\lambda_k \ge 0$, $\sum_{k=1}^d \lambda_k = 1$, and using orthogonal invariance of $\sigma$ together with strict concavity of $t \mapsto t^{r/2}$ on $[0, \infty)$ (since $0 < r/2 \le 1/2 < 1$), we obtain
+Let $\Lambda := \sum_{i=1}^n v_i v_i^\top \succeq 0$, so $\operatorname{tr}(\Lambda) = \sum_{i=1}^n \|v_i\|_2^2 = 1$. Diagonalizing $\Lambda = Q \operatorname{diag}(\lambda_1, \dots, \lambda_d) Q^\top$ with $\lambda_k \ge 0$, $\sum_{k=1}^d \lambda_k = 1$, and using orthogonal invariance of $\sigma$ together with strict concavity of $t \mapsto t^{r/2}$ on $[0, \infty)$ (since $0 < r/2 \le 1/2 < 1$), we obtain
 \begin{equation}\label{eq:simplex-concavity}
-  \left(\sum_{k=1}^d \lambda_k u_k^2\right)^{r/2} \ge \sum_{k=1}^d \lambda_k (u_k^2)^{r/2} = \sum_{k=1}^d \lambda_k |u_k|^r.
+  \left(\sum_{k=1}^d \lambda_k \xi_k^2\right)^{r/2} \ge \sum_{k=1}^d \lambda_k (\xi_k^2)^{r/2} = \sum_{k=1}^d \lambda_k |\xi_k|^r.
 \end{equation}
-Integrating \eqref{eq:simplex-concavity} over $\Sphere^{d-1}$ yields $\int_{\Sphere^{d-1}} \langle A u, u\rangle^{r/2}\,d\sigma(u) \ge \sum_{k=1}^d \lambda_k c_{d, r} = c_{d, r}$, establishing the sharp lower bound. For equality when $p \in (0, 1/2)$, strict concavity in \eqref{eq:simplex-concavity} forces equality for $\sigma$-almost every $u$, hence $\operatorname{rank}(A) = 1$, so all $v_i$ are collinear ($v_i = a_i e$ for a unit vector $e$ and $a \in \Sphere^{n-1}$); uniqueness then follows immediately from Theorem~\ref{thm:global-r-le-1}(a).
+Integrating \eqref{eq:simplex-concavity} over $\Sphere^{d-1}$ yields $\int_{\Sphere^{d-1}} \langle \Lambda \xi, \xi\rangle^{r/2}\,d\sigma(\xi) \ge \sum_{k=1}^d \lambda_k \omega_{d, r} = \omega_{d, r}$, establishing the sharp lower bound. For equality when $p \in (0, 1/2)$, strict concavity in \eqref{eq:simplex-concavity} forces equality for $\sigma$-almost every $\xi$, hence $\operatorname{rank}(\Lambda) = 1$, so all $v_i$ are collinear ($v_i = a_i e$ for a unit vector $e$ and $a \in \Sphere^{n-1}$); uniqueness then follows immediately from Theorem~\ref{thm:global-r-le-1}(a).
 
-\textbf{Part (b) ($L_s(\mu)$ spaces, $1 \le s \le 2$, real or complex).} First suppose $E = L_1(T, \mu; \K)$ with $\K \in \{\R, \C\}$ and $v_1, \dots, v_n \in L_1(T, \mu; \K)$. Setting $S(\omega) := \sum_{i=1}^n X_i v_i(\omega) \in \K$, applying Tonelli's theorem, Part~(a) at $r = 1$ with the Hilbert space $H = \K$ (so $|S(\omega)|$ is the Euclidean norm on $\R$ or $\C \cong \R^2$), and Minkowski's integral inequality yields
+\textbf{Part (b) ($L_s(\mu)$ spaces, $1 \le s \le 2$, real or complex).}
+\emph{Case $s = 1$:} Let $v_1, \dots, v_n \in L_1(T, \mu; \K)$ ($\K \in \{\R, \C\}$) and set $S(\omega) := \sum_{i=1}^n X_i v_i(\omega) \in \K$. Applying Tonelli's theorem, Part~(a) at $r = 1$ with the Hilbert space $H = \K$ (so $|S(\omega)|$ is the Euclidean norm on $\R$ or $\C \cong \R^2$), and Minkowski's integral inequality directly yields
 \begin{align*}
   \E\norm{S}_{L_1(\mu)}
   &= \int_T \E|S(\omega)|\,d\mu(\omega)
   \ge \sqrt{2pq} \int_T \big(\E|S(\omega)|^2\big)^{1/2} d\mu(\omega) \\
   &\ge \sqrt{2pq} \left(\E\left(\int_T |S(\omega)|\,d\mu(\omega)\right)^2\right)^{1/2}
-  = \sqrt{2pq}\,\big(\E\norm{S}_{L_1(\mu)}^2\big)^{1/2}.
+  = \sqrt{2pq}\,\big(\E\norm{S}_{L_1(\mu)}^2\big)^{1/2},
 \end{align*}
-For general $s \in [1, 2]$ and any subspace $E \subset L_s(T, \mu; \K)$, every finite-dimensional subspace spanned by $v_1, \dots, v_n \in L_s(T, \mu; \K)$ embeds isometrically into $L_1(\Omega; \K)$: indeed, approximating $v_1, \dots, v_n$ by simple functions reduces to $\ell_s^N(\K)$, and choosing i.i.d.\ rotationally invariant (isotropic) $s$-stable $\K$-valued random variables $\xi_1, \dots, \xi_N$ (characteristic function $\E[e^{i\operatorname{Re}(\bar{z}\xi_k)}] = e^{-|z|^s}$ for $z \in \K$; see \cite{BDCK1966}) gives $\E|\sum_{k=1}^N c_k \xi_k| = \gamma_{s, \K} (\sum_{k=1}^N |c_k|^s)^{1/s}$ with $\gamma_{s, \K} = \E|\xi_1| \in (0, \infty)$ for all $s \in (1, 2]$. Hence $C_{2,1}^E(p) \le (2pq)^{-1/2}$. Choosing $v_1 = -v_2 \ne 0$ shows equality.
+with no stable random variables required.
+
+\emph{Case $s \in (1, 2]$:} Construct an isotropic $\K$-valued $s$-stable random variable $\Theta := \sqrt{Z_+}\,G$ by Gaussian subordination (see \cite{BDCK1966, SamorodnitskyTaqqu1994}), where $G$ is a standard real ($\K = \R$) or standard circularly symmetric complex ($\K = \C$, $G = (G_1 + i G_2)/\sqrt{2}$) Gaussian and $Z_+ > 0$ is an independent positive $(s/2)$-stable variable with Laplace transform $\E[e^{-t Z_+}] = e^{-t^{s/2}}$ for $t \ge 0$ (taking $Z_+ \equiv 1$ at $s = 2$). For any $z_1, \dots, z_N \in \K$ and i.i.d.\ copies $\Theta_1, \dots, \Theta_N$, conditioning on $(Z_{+,1}, \dots, Z_{+,N})$ shows that $\sum_{k=1}^N z_k \Theta_k \stackrel{d}{=} (\sum_{k=1}^N |z_k|^s)^{1/s}\,\Theta_1$. Moreover, using $x^{1/2} = \frac{1}{2\sqrt{\pi}}\int_0^\infty t^{-3/2}(1 - e^{-tx})\,dt$ and Tonelli's theorem,
+\[
+  \E|\Theta_1| = \E|G|\cdot \E[Z_+^{1/2}] = \frac{\E|G|}{2\sqrt{\pi}}\int_0^\infty t^{-3/2}\big(1 - e^{-t^{s/2}}\big)\,dt \in (0, \infty),
+\]
+because $1 - e^{-t^{s/2}} = O(t^{s/2})$ as $t \to 0^+$ with $s/2 - 3/2 > -1$ (since $s > 1$). Now let $v_1, \dots, v_n \in L_s(T, \mu; \K)$ first be simple functions, measurable with respect to finitely many disjoint measurable sets $T_1, \dots, T_N \subset T$ of finite positive measure. Writing $v_i = \sum_{k=1}^N \mu(T_k)^{-1/s} \zeta_{i, k} \mathbf{1}_{T_k}$ ($\zeta_{i,k} \in \K$), the linear map $\sum_{k=1}^N \mu(T_k)^{-1/s} \zeta_k \mathbf{1}_{T_k} \mapsto (\E|\Theta_1|)^{-1}\sum_{k=1}^N \zeta_k \Theta_k$ is an exact linear isometry from $\operatorname{span}_{\K}\{v_1, \dots, v_n\} \subset L_s(T, \mu; \K)$ into $L_1(\Omega; \K)$. Applying the $s = 1$ case immediately gives $\E\|\sum_{i=1}^n X_i v_i\|_{L_s(\mu)} \ge \sqrt{2pq}\,(\E\|\sum_{i=1}^n X_i v_i\|_{L_s(\mu)}^2)^{1/2}$ for all simple functions $v_1, \dots, v_n$. For arbitrary $v_1, \dots, v_n \in L_s(T, \mu; \K)$, pick sequences of simple functions $v_i^{(m)} \to v_i$ in $L_s(T, \mu; \K)$ as $m \to \infty$. Because $(X_1, \dots, X_n)$ takes only $2^n$ realizations, both $\E\|\sum_{i=1}^n X_i v_i^{(m)}\|_{L_s(\mu)}$ and $(\E\|\sum_{i=1}^n X_i v_i^{(m)}\|_{L_s(\mu)}^2)^{1/2}$ are finite weighted sums of $L_s$-norms and therefore converge continuously as $m \to \infty$, preserving the inequality. Thus $C_{2,1}^E(p) \le (2pq)^{-1/2}$, and taking $v_1 = -v_2 \ne 0$ shows equality.
 
 \textbf{Part (c) (Fixed-dimension small-bias Banach-space limit).} Taking $v_1 = -v_2 \ne 0$ and $v_3 = \dots = v_n = 0$ yields $C_{2,1}^{B,n}(p) \ge (2pq)^{-1/2}$, so $\liminf_{p \to 0^+} \sqrt{p}\,C_{2,1}^{B,n}(p) \ge 1/\sqrt{2}$. For the converse, fix $n \ge 2$ and arbitrary $v_1, \dots, v_n \in B$ normalized so that $\sum_{j=1}^n r_j^2 = 1$, where $r_j := \|v_j\|_B$. Set $W := \sum_{j=1}^n v_j$ and $M := \max_{1 \le j \le n} r_j$. By Cauchy-Schwarz, $\sum_{j=1}^n r_j \le \sqrt{n}$ and $\|W\|_B \le \sqrt{n}$, and for every realization of $S = \sum_{j=1}^n X_j v_j$ we have $\|S\|_B \le (pq)^{-1/2} \sqrt{n}$. Decompose by $K := \#\{j : X_j = \sqrt{q/p}\}$:
 \begin{itemize}[nosep]
@@ -346,18 +363,11 @@ Therefore, uniformly over all normalized $(v_1, \dots, v_n) \in B^n$ (with impli
 \]
 By the reverse triangle inequality, $\|W\|_B \ge M - (\sum_{j=1}^n r_j - M) = 2M - \sum_{j=1}^n r_j$, and trivially $\|W\|_B \ge 0$, whence $\|W\|_B + \sum_{j=1}^n r_j \ge \max\!\big(\sum_{j=1}^n r_j,\, 2M\big)$. Since $1 = \sum_{j=1}^n r_j^2 \le M \sum_{j=1}^n r_j$, we have either $2M \ge \sqrt{2}$ (if $M \ge 1/\sqrt{2}$) or $\sum_{j=1}^n r_j \ge 1/M \ge \sqrt{2}$ (if $M \le 1/\sqrt{2}$); the discrete integer counterpart over arbitrary lists is formally proved in Lean theorem \code{banach\_p0\_sharp\_bound}. Hence $\|W\|_B + \sum_{j=1}^n r_j \ge \sqrt{2}$ uniformly, yielding
 \[
-  \sqrt{p}\,C_{2,1}^{B,n}(p) \le \frac{(1 + O_n(p))^{1/2}}{\sqrt{2} - O_n(p)} \xrightarrow[p \to 0^+]{} \frac{1}{\sqrt{2}}.
+  \sqrt{p}\,C_{2,1}^{B,n}(p) \le \frac{(1 + O_n(p))^{1/2}}{\sqrt{2} - O_n(p)} \xrightarrow[p \to 0^+]{} \frac{1}{\sqrt{2}}. \qedhere
 \]
-
-\textbf{Part (d) (Sharp $n = 1$ affine-offset ratio).} For any $v_0, v_1 \in B$, set $A := \|v_0 + \sqrt{q/p}\,v_1\|_B \ge 0$ and $B_0 := \|v_0 - \sqrt{p/q}\,v_1\|_B \ge 0$. Since $p \le q$,
-\begin{align*}
-  p\,\E\|v_0 + X_1 v_1\|_B^2 &= p(p A^2 + q B_0^2) \\
-  &\le p^2 A^2 + 2pq A B_0 + q^2 B_0^2 = (p A + q B_0)^2 = \big(\E\|v_0 + X_1 v_1\|_B\big)^2,
-\end{align*}
-giving the upper bound $p^{-1/2}$. Choosing any nonzero $v_1 \in B$ and $v_0 := \sqrt{p/q}\,v_1$ yields $B_0 = 0$, $A = (pq)^{-1/2}\|v_1\|_B > 0$, and exact equality $\big(\E\|v_0 + X_1 v_1\|_B^2\big)^{1/2} / \E\|v_0 + X_1 v_1\|_B = p^{-1/2}$. For $p < 1/2$, the inequality $2q > 1$ implies $p^{-1/2} > (2pq)^{-1/2}$ strictly, whose integer form is checked in Lean theorem \code{affine\_offset\_strictly\_below\_centered}.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:subcritical-r-lt-2}}
+\section{Proof of Theorem~\ref{thm:subcritical-r-lt-2}}\label{sec:subcritical}
 
 \subsection{Exact Gaussian Extinction Threshold and Convexity of the Phase Boundary}
 
@@ -416,27 +426,27 @@ For $y \in (0, 1)$, $\mu_r\{G_\theta \le y\} = \mu_r\big([\sqrt{-\ln y / \theta}
 \end{itemize}
 
 \begin{lemma}[Single Crossing of $\Delta_{\theta, r}$ on the Gaussian Regime]\label{lem:np-single-crossing}
-For every $\theta \in [96/100, 1]$ and every $r \in [184/100, 2)$, the function $y \mapsto \Delta_{\theta, r}(y)$ changes sign exactly once on $(0, 1)$, from negative to positive as $y$ increases from $0$ to $1$.
+For every $\theta \in [96/100, 1]$ and every $r \in [184/100, 2)$, there exists a unique $y_* = y_*(\theta, r) \in (1 - \theta, 1)$ such that $\Delta_{\theta, r}(y) < 0$ for all $y \in (0, y_*)$ and $\Delta_{\theta, r}(y) > 0$ for all $y \in (y_*, 1)$.
 \end{lemma}
 
 \begin{proof}
-Since $\Delta_{\theta, r}(y) < 0$ on $(0, 1 - \theta]$ and $y = 1 - \theta\sin^2 a$ reverses orientation on $a \in (0, \pi/2)$, it suffices to show that the ratio
+Since $\Delta_{\theta, r}(y) < 0$ on $(0, 1 - \theta]$ (noting $\mu_r\{F_\theta \le 1 - \theta\} = \mu_r(\{\pi/2 + k\pi : k \ge 0\}) = 0$) and $y = 1 - \theta\sin^2 a$ strictly reverses orientation on $a \in (0, \pi/2)$, it suffices to show that there exists a unique $a_* \in (0, \pi/2)$ such that the ratio
 \[
   R_{\theta, r}(a) := r M_r(\sin^2 a)\left(\frac{-\ln(1 - \theta\sin^2 a)}{\theta}\right)^{r/2}
 \]
-crosses $1$ exactly once on $a \in (0, \pi/2)$. Since $a^r S_r(a) = 2r\zeta(r+1)\pi^{-(r+1)} a^{r+1} + O(a^{r+3})$ and $\big(\frac{-\ln(1-\theta\sin^2 a)}{\theta a^2}\big)^{r/2} = 1 + r(\theta/4 - 1/6)a^2 + O(a^4)$, we obtain
+satisfies $R_{\theta, r}(a) > 1$ on $(0, a_*)$ and $R_{\theta, r}(a) < 1$ on $(a_*, \pi/2)$. Since $a^r S_r(a) = 2r\zeta(r+1)\pi^{-(r+1)} a^{r+1} + O(a^{r+3})$ and $\big(\frac{-\ln(1-\theta\sin^2 a)}{\theta a^2}\big)^{r/2} = 1 + r(\theta/4 - 1/6)a^2 + O(a^4)$, we obtain
 \[
   R_{\theta, r}(a) = 1 + r\!\left(\frac{\theta}{4} - \frac{1}{6}\right)a^2 + O(a^{r+1}) \qquad (a \to 0^+).
 \]
 Because $r + 1 \ge 2.84 > 2$ and $\theta \ge 96/100 > 2/3$, the quadratic term dominates near $0$, so $\lim_{a \to 0^+} R_{\theta, r}(a) = 1$ with $R_{\theta, r}(a) > 1$ for sufficiently small $a > 0$, while $\lim_{a \to (\pi/2)^-} R_{\theta, r}(a) = 0$.
 
 \emph{Step 1: Logarithmic derivative decomposition.} Differentiating $\ln R_{\theta, r}(a)$ gives the identity
-$-\frac{1}{r}\partial_a \ln R_{\theta, r}(a) = A_r(a) - B_\theta(a)$, where
+$-\frac{1}{r}\partial_a \ln R_{\theta, r}(a) = \alpha_r(a) - \beta_\theta(a)$, where
 \[
-  A_r(a) := \frac{a^{-(r+1)} + \frac{1}{r} S_r'(a)}{a^{-r} - S_r(a)}, \qquad
-  B_\theta(a) := \frac{\theta\sin a\cos a}{(1 - \theta\sin^2 a)(-\ln(1 - \theta\sin^2 a))}.
+  \alpha_r(a) := \frac{a^{-(r+1)} + \frac{1}{r} S_r'(a)}{a^{-r} - S_r(a)}, \qquad
+  \beta_\theta(a) := \frac{\theta\sin a\cos a}{(1 - \theta\sin^2 a)(-\ln(1 - \theta\sin^2 a))}.
 \]
-Setting $f_A(r, a) := (A_r(a) - 1/a)/a$ and $f_B(\theta, a) := (B_\theta(a) - 1/a)/a$, we have
+Setting $f_A(r, a) := (\alpha_r(a) - 1/a)/a$ and $f_B(\theta, a) := (\beta_\theta(a) - 1/a)/a$, we have
 \[
   -\frac{1}{ra}\frac{\partial}{\partial a}\ln R_{\theta, r}(a) = f_A(r, a) - f_B(\theta, a).
 \]
@@ -448,11 +458,11 @@ Direct algebraic simplification gives
 \end{equation}
 Because $S_r(a) = \sum_{m=0}^\infty 2\binom{r+2m}{2m+1}\zeta(r+2m+1)\pi^{-(r+2m+1)} a^{2m+1}$ has strictly positive odd Taylor coefficients, $S_r(a)/a$, $\frac{1}{r}S_r'(a)$, and $a^r S_r(a)$ are all positive and strictly increasing on $(0, \pi/2)$ with $D_r(a) > 0$. In particular, $\frac{d}{da}(S_r(a)/a) > 0$ and $D_r'(a) < 0$.
 
-For $B_\theta(a)$, set $u := \theta\sin^2 a \in (0, 1)$ and recall the Cauchy-number integral identity
+For $\beta_\theta(a)$, set $u := \theta\sin^2 a \in (0, 1)$ and recall the Cauchy-number integral identity
 \[
-  w(u) := \frac{u}{(1 - u)(-\ln(1 - u))} = \int_0^1 (1 - u)^{-t}\,dt = 1 + \sum_{n=1}^\infty c_n u^n,
+  w(u) := \frac{u}{(1 - u)(-\ln(1 - u))} = \int_0^1 (1 - u)^{-t}\,dt = 1 + \sum_{n=1}^\infty \gamma_n u^n,
 \]
-where $c_n = \frac{1}{n!}\int_0^1 t(t+1)\cdots(t+n-1)\,dt \in (0, 1]$ for all $n \ge 1$ ($c_1 = 1/2$, $c_2 = 5/12$, $c_3 = 3/8$). Defining $h(a) := \frac{\sin(2a)}{2a}$ and $\widetilde{w}(u) := (w(u) - 1)/u = \sum_{n=1}^\infty c_n u^{n-1}$, writing $B_\theta(a) = \cot(a)\,w(u)$ yields the cancellation-free decomposition
+where $\gamma_n := \frac{1}{n!}\int_0^1 t(t+1)\cdots(t+n-1)\,dt \in (0, 1]$ for all $n \ge 1$ ($\gamma_1 = 1/2$, $\gamma_2 = 5/12$, $\gamma_3 = 3/8$). Defining $h(a) := \frac{\sin(2a)}{2a}$ and $\widetilde{w}(u) := (w(u) - 1)/u = \sum_{n=1}^\infty \gamma_n u^{n-1}$, writing $\beta_\theta(a) = \cot(a)\,w(u)$ yields the cancellation-free decomposition
 \[
   f_B(\theta, a) = g_0(a) + g_1(\theta, a), \qquad
   g_0(a) := \frac{a\cot a - 1}{a^2}, \qquad
@@ -465,39 +475,39 @@ On $a \in (0, 1/8]$, since $a^{r-2} \ge (1/8)^{r-2}$ (for $r \le 2$), $N_r(a) \g
 \[
   f_A'(r, a) \ge (r - 1)(1/8)^{r-2}\frac{2(r+1)\zeta(r+1)}{\pi^{r+1}} \ge 0.231049
 \]
-(certified over $32$ subintervals covering $r \in [184/100, 2]$ in Appendix~\ref{app:cert-c3}). Differentiating $g_1(\theta, a) = \sum_{n=1}^\infty c_n \theta^n a^{-1}\cos a\,(\sin a)^{2n-1}$ termwise, the $n = 1$ term has negative derivative, while for each $n \ge 2$ we have $\frac{d}{da}(a^{-1}\cos a\,(\sin a)^{2n-1}) \le (2n-1)a^{2n-3}$ on $(0, 1/8]$, giving
+(certified over $32$ subintervals covering $r \in [184/100, 2]$ in Appendix~\ref{app:cert-c3}). Differentiating $g_1(\theta, a) = \sum_{n=1}^\infty \gamma_n \theta^n a^{-1}\cos a\,(\sin a)^{2n-1}$ termwise, the $n = 1$ term has negative derivative, while for each $n \ge 2$ we have $\frac{d}{da}(a^{-1}\cos a\,(\sin a)^{2n-1}) \le (2n-1)a^{2n-3}$ on $(0, 1/8]$, giving
 \[
   f_B'(\theta, a) < \frac{5}{4} a + \frac{15}{8} a^3 + \frac{7 a^5}{(1 - a^2)^2} \le \frac{371897}{2322432} < 0.160133 \qquad \forall a \in (0, 1/8].
 \]
 Hence $f_A'(r, a) - f_B'(\theta, a) > 0.0709 > 0$ on $(0, 1/8]$.
 
-On $[1/8, 11/10] \times [184/100, 2] \times [96/100, 1]$, Appendix~\ref{app:cert-c3} establishes the explicit derivative lower bound for $f_A'(r, a)$ and upper bound for $g_1'(\theta, a)$ with rigorous tail enclosures; evaluating them over $128 \times 4 \times 4 = 2048$ boxes in zero-float FLINT-Arb interval arithmetic certifies $f_A'(r, a) - g_1'(\theta, a) \ge 0.091822 > 0$ everywhere. Thus $a \mapsto f_A(r, a) - f_B(\theta, a)$ is strictly increasing on $(0, 11/10]$. Since $R_{\theta, r}(0^+) = 1$ and $R_{\theta, r}(a) > 1$ for small $a > 0$, the logarithmic derivative $\frac{\partial}{\partial a}\ln R_{\theta, r}(a) = -r a (f_A - f_B)$ starts positive near $0$ and changes sign at most once (from positive to negative) on $(0, 11/10]$; consequently $R_{\theta, r}$ increases strictly from $1$ to a single maximum $> 1$ and then decreases strictly, so $R_{\theta, r}(a) = 1$ has at most one solution in $(0, 11/10]$.
+On $[1/8, 11/10] \times [184/100, 2] \times [96/100, 1]$, Appendix~\ref{app:cert-c3} establishes the explicit derivative lower bound for $f_A'(r, a)$ and upper bound for $g_1'(\theta, a)$ with rigorous tail enclosures; evaluating them over $128 \times 4 \times 4 = 2048$ boxes in zero-float FLINT-Arb interval arithmetic certifies $f_A'(r, a) - g_1'(\theta, a) \ge 0.091822 > 0$ everywhere. Thus $a \mapsto f_A(r, a) - f_B(\theta, a)$ is strictly increasing on $(0, 11/10]$.
 
 \emph{Step 3: Strict bound $R_{\theta, r}(a) < 1$ on $[11/10, \pi/2)$.}
 Since $\theta \mapsto (-\ln(1 - \theta x))/\theta = \sum_{j=1}^\infty \theta^{j-1} x^j / j$ is increasing in $\theta \in (0, 1]$, we have $R_{\theta, r}(a) \le R_{1, r}(a) = r M_r(\sin^2 a)(-2\ln\cos a)^{r/2}$ for every $\theta \in (0, 1]$. Moreover, the terms of $r M_r(\sin^2 a) = a^{-r} - (\pi-a)^{-r} + (\pi+a)^{-r} - (2\pi-a)^{-r} + \dots$ alternate in sign and decrease in magnitude, so the five-term partial sum
 \[
   U_5(r, a) := a^{-r} - (\pi-a)^{-r} + (\pi+a)^{-r} - (2\pi-a)^{-r} + (2\pi+a)^{-r}
 \]
-strictly upper-bounds $r M_r(\sin^2 a)$. On $[11/10, 156/100] \times [184/100, 2]$, Appendix~\ref{app:cert-c3} covers $192 \times 8 = 1536$ boxes and certifies $U_5(r, a)(-2\ln\cos a)^{r/2} \le 0.997598 < 1$. Finally, on $a \in [156/100, \pi/2)$, setting $\varepsilon := \pi/2 - a \in (0, \varepsilon_{\max}]$ with $\varepsilon_{\max} := \pi/2 - 156/100 < 0.011$, the mean value theorem applied to each pair $(k\pi+a)^{-r} - ((k+1)\pi-a)^{-r} \le 2r\varepsilon (k\pi+a)^{-(r+1)}$ gives $r M_r(\sin^2 a) \le C_{\mathrm{tail}}\varepsilon$, where $C_{\mathrm{tail}} := 2r\big(a_{\min}^{-(r+1)} + \zeta(r+1)\pi^{-(r+1)}\big)$ and $a_{\min} = 156/100$. Meanwhile, $\cos a = \sin\varepsilon \ge \frac{2}{\pi}\varepsilon$ gives $(-2\ln\cos a)^{r/2} \le 2\ln(\pi/(2\varepsilon))$ (since $r/2 \le 1$ and $2\ln(\pi/(2\varepsilon)) > 1$). Because $\varepsilon \mapsto \varepsilon\ln(\pi/(2\varepsilon))$ is increasing on $(0, \pi/(2e)]$, Appendix~\ref{app:cert-c3} certifies $R_{1, r}(a) \le 2 C_{\mathrm{tail}} \varepsilon_{\max} \ln(\pi/(2\varepsilon_{\max})) \le 0.142268 < 1$. Thus $R_{\theta, r}(a) < 1$ on all of $[11/10, \pi/2)$, completing the proof.
+strictly upper-bounds $r M_r(\sin^2 a)$. The split point $a = 11/10$ is chosen just above the crossing of $R_{1, r}$ at $r = 184/100$; on $[11/10, 156/100] \times [184/100, 2]$, Appendix~\ref{app:cert-c3} covers $192 \times 8 = 1536$ boxes and certifies $U_5(r, a)(-2\ln\cos a)^{r/2} \le 0.997598 < 1$ (a rigorous $0.24\%$ outward-rounded margin). Finally, on $a \in [156/100, \pi/2)$, setting $\varepsilon := \pi/2 - a \in (0, \varepsilon_{\max}]$ with $\varepsilon_{\max} := \pi/2 - 156/100 < 0.011$, the mean value theorem applied to each pair $(k\pi+a)^{-r} - ((k+1)\pi-a)^{-r} \le 2r\varepsilon (k\pi+a)^{-(r+1)}$ gives $r M_r(\sin^2 a) \le C_{\mathrm{tail}}\varepsilon$, where $C_{\mathrm{tail}} := 2r\big(a_{\min}^{-(r+1)} + \zeta(r+1)\pi^{-(r+1)}\big)$ and $a_{\min} = 156/100$. Meanwhile, $\cos a = \sin\varepsilon \ge \frac{2}{\pi}\varepsilon$ gives $(-2\ln\cos a)^{r/2} \le 2\ln(\pi/(2\varepsilon))$ (since $r/2 \le 1$ and $2\ln(\pi/(2\varepsilon)) > 1$). Because $\varepsilon \mapsto \varepsilon\ln(\pi/(2\varepsilon))$ is increasing on $(0, \pi/(2e)]$, Appendix~\ref{app:cert-c3} certifies $R_{1, r}(a) \le 2 C_{\mathrm{tail}} \varepsilon_{\max} \ln(\pi/(2\varepsilon_{\max})) \le 0.142268 < 1$. Thus $R_{\theta, r}(a) < 1$ on all of $[11/10, \pi/2)$.
+
+Combining Steps~2 and~3: since $R_{\theta, r}(0^+) = 1$, $R_{\theta, r}(a) > 1$ near $0^+$, $R_{\theta, r}(11/10) < 1$, and $f_A - f_B = -\frac{1}{ra}\partial_a\ln R_{\theta, r}$ is strictly increasing on $(0, 11/10]$, there is a unique $a_0 \in (0, 11/10)$ where $R_{\theta, r}$ attains its maximum $> 1$, strictly increasing on $(0, a_0)$ and strictly decreasing on $(a_0, 11/10]$. Hence there is a unique $a_* \in (a_0, 11/10)$ with $R_{\theta, r}(a) > 1$ on $(0, a_*)$ and $R_{\theta, r}(a) < 1$ on $(a_*, \pi/2)$, proving the lemma with $y_* := 1 - \theta\sin^2 a_* \in (1 - \theta, 1)$.
 \end{proof}
 
 \begin{proof}[Completion of Proof of Theorem~\ref{thm:subcritical-r-lt-2}]
-By Lemma~\ref{lem:charfun}, it suffices to prove that
-\[
-  F_{p, r}(s) \ge \min\!\big((2pq)^{1 - r/2},\; \|Z\|_r^r\big)
-\]
-for all $p \in (0, 1/2]$, $r \in (0, 2)$, and $s \in (0, 1/2]$ (with $m = 1/(2s) \ge 1$). Sharpness follows from $a = (e_1 - e_2)/\sqrt{2}$, yielding $(2pq)^{1/r - 1/2}$, and from the central limit theorem on equal weights $a_j = n^{-1/2}$ as $n \to \infty$, yielding $\|Z\|_r$.
+Sharpness of \eqref{eq:subcritical-sharp} follows from $a = (e_1 - e_2)/\sqrt{2}$, yielding $(2pq)^{1/r - 1/2}$, and from the equal-weight sum $S_n := n^{-1/2}\sum_{j=1}^n X_j$ as $n \to \infty$: by the central limit theorem $S_n \xrightarrow{d} Z$, and since $\sup_n \E[S_n^2] = 1 < \infty$ with $r < 2$, the family $\{|S_n|^r\}_{n \ge 1}$ is uniformly integrable, giving $\E|S_n|^r \to \E|Z|^r = \|Z\|_r^r$ (cf.\ \cite[Lemma~2.1]{Haagerup1981}).
 
-\emph{Case 1: $r \in (0, r_0(1/2)]$.} Here $(2pq)^{1-r/2} \le \|Z\|_r^r$ for all $p \in (0, 1/2]$ (by Lemma~\ref{lem:gaussian-extinction}), and Corollary~\ref{cor:subcrit-r-le-1} gives $F_{p, r}(s) \ge (2pq)^{1 - r/2}$.
+\emph{Case 1: $r \in (0, r_0(1/2)]$.} By Lemma~\ref{lem:gaussian-extinction}, $(2pq)^{1 - r/2} \le \|Z\|_r^r$ for all $p \in (0, 1/2]$, and Corollary~\ref{cor:subcrit-r-le-1} directly gives $\E|S(a)|^r \ge (2pq)^{1 - r/2}$ for every $a \in \Sphere^{n-1}$ with $\max_j |a_j| \le 1/\sqrt{2}$.
 
-\emph{Case 2: $r \in (r_0(1/2), 2)$ and $p \in (p_*, 1/2]$ with $r \ge r_0(p)$ (Gaussian regime).} In this regime, $\theta = 4pq \ge 4 p_* q_* = 4 e^{\gamma - 2} \approx 0.964168 > 96/100$ and $r > r_0(1/2) \approx 1.847416 > 184/100$ (Certificate~C2). By Lemma~\ref{lem:np-single-crossing}, $\Delta_{\theta, r}(y)$ changes sign once from negative to positive on $(0, 1)$, say at $y_0 \in (0, 1)$. For any $m \ge 1$, the Nazarov-Podkorytov identity \eqref{eq:np-rep} implies
+For the remaining cases $r \in (r_0(1/2), 2)$, by Lemma~\ref{lem:charfun} it suffices to prove $F_{p, r}(s) \ge \min((2pq)^{1 - r/2}, \|Z\|_r^r)$ for all $s \in (0, 1/2]$ ($m = 1/(2s) \ge 1$).
+
+\emph{Case 2: $r \in (r_0(1/2), 2)$ and $p \in (p_*, 1/2]$ with $r \ge r_0(p)$ (Gaussian regime).} In this regime, $\theta = 4pq \ge 4 p_* q_* = 4 e^{\gamma - 2} \approx 0.964168 > 96/100$ and $r > r_0(1/2) \approx 1.847416 > 184/100$ (Certificate~C2). By Lemma~\ref{lem:np-single-crossing}, there exists a unique $y_* \in (1 - \theta, 1)$ with $\Delta_{\theta, r}(y) < 0$ on $(0, y_*)$ and $\Delta_{\theta, r}(y) > 0$ on $(y_*, 1)$. For any $m \ge 1$, the Nazarov-Podkorytov identity \eqref{eq:np-rep} (cf.\ \cite[Section~2]{NazarovPodkorytov2000}) implies
 \[
   \frac{1}{m}\int_0^\infty \big(G_\theta^m - F_\theta^m\big)\,d\mu_r
   = \int_0^1 y^{m-1}\Delta_{\theta, r}(y)\,dy
-  \ge y_0^{m-1}\int_0^1 \Delta_{\theta, r}(y)\,dy
-  = y_0^{m-1} \int_0^\infty \big(G_\theta - F_\theta\big)\,d\mu_r,
+  \ge y_*^{m-1}\int_0^1 \Delta_{\theta, r}(y)\,dy
+  = y_*^{m-1} \int_0^\infty \big(G_\theta - F_\theta\big)\,d\mu_r,
 \]
-because $(y^{m-1} - y_0^{m-1})\Delta_{\theta, r}(y) \ge 0$ for every $y \in (0, 1)$. By \eqref{eq:F-minus-Z} at $m = 1$, the right-hand side has the same sign as $F_{p, r}(1/2) - \|Z\|_r^r = (2pq)^{1-r/2} - \|Z\|_r^r \ge 0$ (since $r \ge r_0(p)$). Hence $F_{p, r}(s) \ge \|Z\|_r^r$ for all $s \in (0, 1/2]$.
+because $(y^{m-1} - y_*^{m-1})\Delta_{\theta, r}(y) \ge 0$ for every $y \in (0, 1)$. By \eqref{eq:F-minus-Z} at $m = 1$, the right-hand side has the same sign as $F_{p, r}(1/2) - \|Z\|_r^r = (2pq)^{1-r/2} - \|Z\|_r^r \ge 0$ (since $r \ge r_0(p)$). Hence $F_{p, r}(s) \ge \|Z\|_r^r$ for all $s \in (0, 1/2]$.
 
 \emph{Case 3: $r \in (r_0(1/2), 2)$ and either $p \le p_*$ or $r < r_0(p)$ (antisymmetric two-point regime).} By Lemma~\ref{lem:gaussian-extinction}, for this fixed $r \in (r_0(1/2), 2)$ there is a unique boundary bias $p_0(r) \in (p_*, 1/2)$ with $r_0(p_0(r)) = r$; setting $\theta_0(r) := 4 p_0(r)(1 - p_0(r)) \in (4 e^{\gamma - 2}, 1)$, every $p$ in Case~3 satisfies $\theta < \theta_0(r)$, while at $\theta_0(r)$ we have $F_{p_0(r), r}(1/2) = \|Z\|_r^r$. Applying Lemma~\ref{lem:secant-mono} from $\theta$ up to $\theta_0(r)$ and then Case~2 at $\theta_0(r)$ gives
 \[
@@ -520,40 +530,40 @@ Compute $\|X_1\|_r^r = p(q/p)^{r/2} + q(p/q)^{r/2} = (pq)^{1 - r/2}(p^{r-1} + q^
 
 \section{Proof of Theorem~\ref{thm:upper-moments}}
 
-Set $u := 1/(pq) \ge 4$, and for any $a \in \Sphere^{n-1}$ write $t_k := \sum_{i=1}^n a_i^k$ (so $t_2 = 1$). Direct computation from \eqref{eq:def-X} (with integer identities checked in \code{cubic\_sum\_identity} and \code{sextic\_coeff\_sum}) gives
+Set $\rho := 1/(pq) \ge 4$, and for any $a \in \Sphere^{n-1}$ write $t_k := \sum_{i=1}^n a_i^k$ (so $t_2 = 1$). Direct computation from \eqref{eq:def-X} (with integer identities checked in \code{cubic\_sum\_identity} and \code{sextic\_coeff\_sum}) gives
 \[
-  \kappa_3^2 = (\E[X_1^3])^2 = \frac{(q - p)^2}{pq} = u - 4, \qquad
-  \E[X_1^4] = u - 3, \qquad
-  \kappa_4 = u - 6, \qquad
-  \E[X_1^6] = u^2 - 5u + 5.
+  \kappa_3^2 = (\E[X_1^3])^2 = \frac{(q - p)^2}{pq} = \rho - 4, \qquad
+  \E[X_1^4] = \rho - 3, \qquad
+  \kappa_4 = \rho - 6, \qquad
+  \E[X_1^6] = \rho^2 - 5\rho + 5.
 \]
 
 \begin{proof}[Proof of Theorem~\ref{thm:upper-moments}]
 \textbf{Part (a) ($L_4$-$L_2$ constant).} Expanding $\E[S(a)^4]$ for independent centered unit-variance $X_i$ gives
 \[
-  \E[S(a)^4] = \sum_{i=1}^n a_i^4 \E[X_i^4] + 3\sum_{i \ne j} a_i^2 a_j^2 = 3 + (\E[X_1^4] - 3)t_4 = 3 + (u - 6)t_4.
+  \E[S(a)^4] = \sum_{i=1}^n a_i^4 \E[X_i^4] + 3\sum_{i \ne j} a_i^2 a_j^2 = 3 + (\E[X_1^4] - 3)t_4 = 3 + (\rho - 6)t_4.
 \]
-Since $t_4 = \sum_{i=1}^n a_i^4$ ranges over $(0, 1]$ as $a$ varies over $\Sphere^{n-1}$ ($n \ge 1$), the supremum is $3$ if $u \le 6$ ($p \ge p_4$) and $3 + (u - 6) = u - 3$ if $u \ge 6$ ($p \le p_4$), with $\E[S(a)^4] = 3$ identically at $u = 6$ ($p = p_4$).
+Since $t_4 = \sum_{i=1}^n a_i^4$ ranges over $(0, 1]$ as $a$ varies over $\Sphere^{n-1}$ ($n \ge 1$), the supremum is $3$ if $\rho \le 6$ ($p \ge p_4$) and $3 + (\rho - 6) = \rho - 3$ if $\rho \ge 6$ ($p \le p_4$), with $\E[S(a)^4] = 3$ identically at $\rho = 6$ ($p = p_4$).
 
 \textbf{Part (b) ($L_6$-$L_2$ Gaussian optimality boundary).} Expanding $\E[S(a)^6]$ and expressing $\sum_{i \ne j} a_i^4 a_j^2 = t_4 - t_6$, $\sum_{i \ne j} a_i^3 a_j^3 = t_3^2 - t_6$, and $\sum_{i,j,k\text{ dist.}} a_i^2 a_j^2 a_k^2 = 1 - 3t_4 + 2t_6$ yields
 \begin{equation}\label{eq:S6-exact}
-  \E[S(a)^6] = 15 + 15\kappa_4 t_4 + 10\kappa_3^2 t_3^2 + c_6 t_6,
+  \E[S(a)^6] = 15 + 15\kappa_4 t_4 + 10\kappa_3^2 t_3^2 + d_6 t_6,
 \end{equation}
-where $c_6 := \E[X_1^6] - 15\E[X_1^4] - 10\kappa_3^2 + 30 = u^2 - 30u + 120$. By Cauchy-Schwarz (checked over $\Z$ in \code{cauchy\_schwarz\_t3\_sq\_le\_t2\_t4}), $t_3^2 \le t_2 t_4 = t_4$. Since $10\kappa_3^2 \ge 0$, \eqref{eq:S6-exact} gives
+where $d_6 := \E[X_1^6] - 15\E[X_1^4] - 10\kappa_3^2 + 30 = \rho^2 - 30\rho + 120$. By Cauchy-Schwarz (checked over $\Z$ in \code{cauchy\_schwarz\_t3\_sq\_le\_t2\_t4}), $t_3^2 \le t_2 t_4 = t_4$. Since $10\kappa_3^2 \ge 0$, \eqref{eq:S6-exact} gives
 \[
-  \E[S(a)^6] - 15 \le (15\kappa_4 + 10\kappa_3^2)t_4 + c_6 t_6 = (25u - 130)t_4 + c_6 t_6.
+  \E[S(a)^6] - 15 \le (15\kappa_4 + 10\kappa_3^2)t_4 + d_6 t_6 = (25\rho - 130)t_4 + d_6 t_6.
 \]
-Now assume $p \in [p_6, 1/2]$, which is equivalent to $4 \le u \le 26/5$. Then $25u - 130 \le 0$. If $c_6 \le 0$, every term is nonpositive and $\E[S(a)^6] \le 15$. If $c_6 > 0$, then using $t_6 \le t_4$ (since $|a_i| \le 1$) gives
+Now assume $p \in [p_6, 1/2]$, which is equivalent to $4 \le \rho \le 26/5$. Then $25\rho - 130 \le 0$. If $d_6 \le 0$, every term is nonpositive and $\E[S(a)^6] \le 15$. If $d_6 > 0$, then using $t_6 \le t_4$ (since $|a_i| \le 1$) gives
 \[
-  \E[S(a)^6] - 15 \le (25u - 130 + c_6)t_4 = (u^2 - 5u - 10)t_4 \le 0,
+  \E[S(a)^6] - 15 \le (25\rho - 130 + d_6)t_4 = (\rho^2 - 5\rho - 10)t_4 \le 0,
 \]
-because $u^2 - 5u - 10 < 0$ for every $u \in [4, 26/5]$ (checked over integers in Lean theorem \code{sextic\_gaussian\_coeffs\_neg}). Hence $B_6(p) = 15^{1/6}$ for all $p \in [p_6, 1/2]$. Conversely, if $p \in (0, p_6)$ ($u > 26/5$), then $25u - 130 > 0$, so taking equal positive weights $a_i = 1/\sqrt{n}$ gives
+because $\rho^2 - 5\rho - 10 < 0$ for every $\rho \in [4, 26/5]$ (checked over integers in Lean theorem \code{sextic\_gaussian\_coeffs\_neg}). Meanwhile, setting $a_i = 1/\sqrt{n}$ in \eqref{eq:S6-exact} yields the exact identity
 \begin{equation}\label{eq:S6-equal}
-  \E\left[\left(\frac{1}{\sqrt{n}}\sum_{i=1}^n X_i\right)^6\right] = 15 + \frac{25u - 130}{n} + \frac{u^2 - 30u + 120}{n^2},
+  \E\left[\left(\frac{1}{\sqrt{n}}\sum_{i=1}^n X_i\right)^6\right] = 15 + \frac{25\rho - 130}{n} + \frac{\rho^2 - 30\rho + 120}{n^2},
 \end{equation}
-which strictly exceeds $15$ for all sufficiently large finite $n$. Thus $B_6(p) > 15^{1/6}$.
+which converges directly to $15 = \|Z\|_6^6$ as $n \to \infty$, proving $B_6(p) = 15^{1/6}$ for all $p \in [p_6, 1/2]$. Conversely, if $p \in (0, p_6)$ ($\rho > 26/5$), then $25\rho - 130 > 0$, so \eqref{eq:S6-equal} strictly exceeds $15$ for all sufficiently large finite $n$, proving $B_6(p) > 15^{1/6}$.
 
-\textbf{Part (c) (Exact critical value $B_6(p_4) = 19^{1/6}$).} At $p = p_4$ ($u = 6$), we have $\kappa_4 = 0$, $10\kappa_3^2 = 20$, and $c_6 = -24$, so \eqref{eq:S6-exact} simplifies to
+\textbf{Part (c) (Exact critical value $B_6(p_4) = 19^{1/6}$).} At $p = p_4$ ($\rho = 6$), we have $\kappa_4 = 0$, $10\kappa_3^2 = 20$, and $d_6 = -24$, so \eqref{eq:S6-exact} simplifies to
 \[
   \E[S(a)^6] = 15 + 20 t_3^2 - 24 t_6 = 15 + 4\big(5 t_3^2 - 6 t_6\big).
 \]
@@ -575,23 +585,23 @@ Fourth, suppose $a$ has two distinct positive coordinate values: $k \ge 1$ copie
 \]
 If $t_3 \notin (1/\sqrt{3}, 1/\sqrt{2})$, then $(2t_3^2 - 1)(3t_3^2 - 1) \ge 0$, and because $x > y > 0$ at least one of $x, y$ differs from $t_3$, making the sum strictly positive. Thus we may assume $t_3 \in (1/\sqrt{3}, 1/\sqrt{2})$. Since $t_3 = k x^3 + m y^3 < x(k x^2 + m y^2) = x$, we have $x > 1/\sqrt{3}$ and hence $k x^2 < 1 \implies k < 3$, forcing $k \in \{1, 2\}$.
 
-Set $u_0 := y/x \in (0, 1)$, so $x^2 = (k + m u_0^2)^{-1}$. Clearing $x^6 > 0$, the quantity $(1 - 5t_3^2 + 6t_6)/x^6$ equals $P_k(m, u_0) := (k + m u_0^2)^3 - 5(k + m u_0^3)^2 + 6(k + m u_0^6)$:
+Set $\tau := y/x \in (0, 1)$, so $x^2 = (k + m \tau^2)^{-1}$. Clearing $x^6 > 0$, the quantity $(1 - 5t_3^2 + 6t_6)/x^6$ equals $P_k(m, \tau) := (k + m \tau^2)^3 - 5(k + m \tau^3)^2 + 6(k + m \tau^6)$:
 \begin{itemize}[nosep]
-  \item For $k = 2$: $P_2(m, u_0) = m u_0^2 \big((m - 2)(m - 3) u_0^4 + 6m u_0^2 - 20 u_0 + 12\big) > 0$ for every integer $m \ge 1$ and $u_0 \in (0, 1)$: at $m = 1$ this factors as $2 u_0^2 (u_0 - 1)^2 (u_0^2 + 2u_0 + 6) > 0$; at $m = 2$ it equals $2 u_0^2 (12 u_0^2 - 20 u_0 + 12) = \frac{2}{3} u_0^2 \big((6u_0 - 5)^2 + 11\big) > 0$; and for $m \ge 3$, $(m-2)(m-3)u_0^4 \ge 0$ while $6m u_0^2 - 20u_0 + 12 \ge \frac{2}{9}\big((9u_0 - 5)^2 + 29\big) > 0$ (homogenized integer SOS positivity proved in \code{b6\_p4\_k2\_inner\_pos}).
-  \item For $k = 1$: at $m = 1$, $P_1(1, u_0) = (u_0 - 1)^2(2u_0^4 + 4u_0^3 + 9u_0^2 + 4u_0 + 2) > 0$; at $m = 2$, $P_1(2, u_0) = 2(u_0 - 1)^2(6u_0^2 + 2u_0 + 1) > 0$; and for all $m \ge 3$,
+  \item For $k = 2$: $P_2(m, \tau) = m \tau^2 \big((m - 2)(m - 3) \tau^4 + 6m \tau^2 - 20 \tau + 12\big) > 0$ for every integer $m \ge 1$ and $\tau \in (0, 1)$: at $m = 1$ this factors as $2 \tau^2 (\tau - 1)^2 (\tau^2 + 2\tau + 6) > 0$; at $m = 2$ it equals $2 \tau^2 (12 \tau^2 - 20 \tau + 12) = \frac{2}{3} \tau^2 \big((6\tau - 5)^2 + 11\big) > 0$; and for $m \ge 3$, $(m-2)(m-3)\tau^4 \ge 0$ while $6m \tau^2 - 20\tau + 12 \ge \frac{2}{9}\big((9\tau - 5)^2 + 29\big) > 0$ (homogenized integer SOS identity proved in \code{b6\_p4\_k2\_inner\_pos}).
+  \item For $k = 1$: at $m = 1$, $P_1(1, \tau) = (\tau - 1)^2(2\tau^4 + 4\tau^3 + 9\tau^2 + 4\tau + 2) > 0$; at $m = 2$, $P_1(2, \tau) = 2(\tau - 1)^2(6\tau^2 + 2\tau + 1) > 0$; and for all $m \ge 3$,
   \[
-    3 P_1(m, u_0) = 3m(m - 2)(m - 3) u_0^6 + (3m u_0^2 - 5u_0)^2 + (9m - 25) u_0^2 + 6 > 0
+    3 P_1(m, \tau) = 3m(m - 2)(m - 3) \tau^6 + (3m \tau^2 - 5\tau)^2 + (9m - 25) \tau^2 + 6 > 0
   \]
   (homogenized integer SOS identities proved in \code{b6\_p4\_k1\_m1\_pos}, \code{b6\_p4\_k1\_m2\_pos}, and \code{b6\_p4\_k1\_ge3\_sos}).
 \end{itemize}
-Since every SOS identity holds in $\Z[m, u_0]$ and each summand is manifestly nonnegative (with a strictly positive term) for every real $u_0 \in (0, 1)$, we obtain $5 t_3^2 - 6 t_6 < 1$ strictly for every two-value configuration, proving $B_6(p_4) = 19^{1/6}$ with the exact claimed extremizers.
+Since every SOS identity holds in $\Z[m, \tau]$ and each summand is manifestly nonnegative (with a strictly positive term) for every real $\tau \in (0, 1)$, we obtain $5 t_3^2 - 6 t_6 < 1$ strictly for every two-value configuration, proving $B_6(p_4) = 19^{1/6}$ with the exact claimed extremizers.
 
 \textbf{Part (d) (Finite-$n$ breakdown of the $\{1, \infty\}$-dichotomy for $r \in \{3, 6\}$).}
-For $r = 6$, setting $n = 2$ in \eqref{eq:S6-equal} gives $S_2(u) := \E[((X_1 + X_2)/\sqrt{2})^6] = \frac{1}{4}u^2 + 5u - 20$, so
+For $r = 6$, setting $n = 2$ in \eqref{eq:S6-equal} gives $S_2(\rho) := \E[((X_1 + X_2)/\sqrt{2})^6] = \frac{1}{4}\rho^2 + 5\rho - 20$, so
 \[
-  S_2(u) - \E[X_1^6] = -\frac{(u - 10)(3u - 10)}{4} > 0 \qquad \forall u \in (4, 10)
+  S_2(\rho) - \E[X_1^6] = -\frac{(\rho - 10)(3\rho - 10)}{4} > 0 \qquad \forall \rho \in (4, 10)
 \]
-(Lean theorem \code{sextic\_s2\_minus\_ex6}). Moreover, $S_2(u) > 15 \iff u^2 + 20u - 140 > 0 \iff u > 4\sqrt{15} - 10 \approx 5.491933$. Therefore, for every $u \in (4\sqrt{15} - 10, 10)$, $(X_1 + X_2)/\sqrt{2}$ satisfies $S_2(u) > \max(15, \E[X_1^6])$. For $u \in (26/5, 4\sqrt{15} - 10]$, we have $\E[X_1^6] = u^2 - 5u + 5 < 15$ (since $u^2 - 5u - 10 < 0$ for all $u < (5 + \sqrt{65})/2 \approx 6.531129$), while $25u - 130 > 0$, so \eqref{eq:S6-equal} strictly exceeds $15 = \max(15, \E[X_1^6])$ for all sufficiently large finite $n$. Hence $B_6(p) > \max(\|X_1\|_6, \|Z\|_6)$ throughout $(p_6^{\mathrm{low}}, p_6)$.
+(Lean theorem \code{sextic\_s2\_minus\_ex6}). Moreover, $S_2(\rho) > 15 \iff \rho^2 + 20\rho - 140 > 0 \iff \rho > 4\sqrt{15} - 10 \approx 5.491933$. Therefore, for every $\rho \in (4\sqrt{15} - 10, 10)$, $(X_1 + X_2)/\sqrt{2}$ satisfies $S_2(\rho) > \max(15, \E[X_1^6])$. For $\rho \in (26/5, 4\sqrt{15} - 10]$, we have $\E[X_1^6] = \rho^2 - 5\rho + 5 < 15$ (since $\rho^2 - 5\rho - 10 < 0$ for all $\rho < (5 + \sqrt{65})/2 \approx 6.531129$), while $25\rho - 130 > 0$, so \eqref{eq:S6-equal} strictly exceeds $15 = \max(15, \E[X_1^6])$ for all sufficiently large finite $n$. Hence $B_6(p) > \max(\|X_1\|_6, \|Z\|_6)$ throughout $(p_6^{\mathrm{low}}, p_6)$.
 
 For $r = 3$, the antisymmetric pair satisfies $|(X_1 - X_2)/\sqrt{2}| = (2pq)^{-1/2}$ with probability $2pq$ and $0$ otherwise, so $\E|(X_1 - X_2)/\sqrt{2}|^3 = (2pq)^{-1/2}$, whereas $\E|X_1|^3 = p(q/p)^{3/2} + q(p/q)^{3/2} = (1 - 2pq)/\sqrt{pq}$ and $\E|Z|^3 = \sqrt{8/\pi}$. Direct algebra gives
 \[
@@ -612,7 +622,7 @@ provides independent verification scripts and automated continuous integration w
   \item \emph{Zero-float exact-$\mathbb{Q}$ and FLINT-Arb verifier:} \code{verify/verify\_zero\_float.py} (audited by \code{verify/check\_ast\_zero\_float.py} to contain zero floating-point literals, calls, or float-library imports) checks the rational moment identities (C1), 50-digit enclosures for $\theta_*, p_*, p_4, p_6, p_6^{\mathrm{low}}, r_0(1/2)$ (C2), the interval enclosures of Appendix~\ref{app:cert-c3} for Lemma~\ref{lem:np-single-crossing} (C3), and the $r = 3$ and $r = 3/2$ witnesses (C4).
   \item \emph{50-digit \code{mpmath} cross-check:} \code{verify/hp\_check.py} independently evaluates the critical thresholds, minorant inequalities, convex-secant monotonicity, and $2^n$ moment enumerations to 50 decimal digits.
   \item \emph{Regression and negative-control test suite:} \code{tests/test\_all.py} (executed via \code{pytest -W error}) checks positive instances together with negative controls (same-sign pairs for $p < 1/2$, affine-offset vectors attaining $p^{-1/2}$, super-critical $r = 3/2$ failure of $(2pq)^{1/r - 1/2}$, perturbed $n = 3$ weights strictly below $19$, and rejection of Arb intervals containing $0$).
-  \item \emph{\code{Init}-only Lean~4.36.0 integer-algebra development:} \code{Basic.lean} and \code{AuditAxioms.lean} (in \code{lean/AsymKhintchine/}) formalize the 16 integer-polynomial and finite-list theorems detailed in Appendix~\ref{app:lean-scope}, compiled with warning-as-error enabled and audited to depend only on \code{propext} and \code{Quot.sound}.
+  \item \emph{Auxiliary \code{Init}-only Lean~4.36.0 integer checks:} \code{Basic.lean} and \code{AuditAxioms.lean} (in \code{lean/AsymKhintchine/}) check the 16 integer-polynomial and finite-list identities detailed in Appendix~\ref{app:lean-scope}, compiled with warning-as-error enabled and audited to depend only on \code{propext} and \code{Quot.sound}.
   \item \emph{LaTeX build and workflow:} \code{.github/workflows/ci.yml} runs all Python, Lean~4.36.0, and \code{pdflatex} checks automatically on each commit.
 \end{enumerate}
 
@@ -647,16 +657,16 @@ For every $p \in (0, 1/2]$ and every $r \in (1, 2)$, the sub-critical restrictio
 \]
 \end{conjecture}
 
-\begin{remark}[Local stability of $X_1$ for Conjecture~\ref{conj:global-r-1-2}]
+\begin{remark}[Leading-order stability of $e_1$ along a one-parameter family]
 For $r \in (1, 2)$ and small $p > 0$, perturbing $e_1$ along $S(\lambda p) := \cos(\lambda p)\,X_1 - \sin(\lambda p)\,X_2$ with fixed $\lambda \in \R$ yields the leading-order expansion
 \[
   \E|S(\lambda p)|^r - \E|X_1|^r = p^{1 + r/2}\big(|1 + \lambda|^r - 1 - r\lambda\big) + O(p^{3 - r/2}),
 \]
-where $3 - r/2 > 1 + r/2$ since $r < 2$. By strict convexity of $u \mapsto |u|^r$ for $r > 1$, $|1 + \lambda|^r - 1 - r\lambda > 0$ for all $\lambda \ne 0$, confirming that the single-coordinate extremizer $e_1$ is locally stable to leading order as $p \to 0^+$.
+where $3 - r/2 > 1 + r/2$ since $r < 2$. By strict convexity of $t \mapsto |t|^r$ for $r > 1$, $|1 + \lambda|^r - 1 - r\lambda > 0$ for all $\lambda \ne 0$, showing that $e_1$ is strictly locally stable along this one-parameter family to leading order as $p \to 0^+$.
 \end{remark}
 
 \begin{conjecture}[Universal Banach-Space Asymmetric Khinchine-Kahane Constant]\label{conj:banach}
-For every nontrivial normed space $(B, \|\cdot\|)$ and every $p \in (0, 1/2]$, does $C_{2,1}^B(p) = (2pq)^{-1/2}$ hold? Theorem~\ref{thm:vector-valued} proves this for all Hilbert spaces, all subspaces of $L_s(\mu)$ ($1 \le s \le 2$), and in the fixed-$n$ small-bias limit, while showing that any general proof must avoid the naive $n = 1$ affine-offset strengthening.
+For every nontrivial normed space $(B, \|\cdot\|)$ and every $p \in (0, 1/2]$, does $C_{2,1}^B(p) = (2pq)^{-1/2}$ hold? Theorem~\ref{thm:vector-valued} proves this for all Hilbert spaces, all subspaces of $L_s(\mu)$ ($1 \le s \le 2$), and in the fixed-$n$ small-bias limit, while Remark~\ref{rem:banach-caveats} shows that any general proof must avoid the naive $n = 1$ affine-offset strengthening.
 \end{conjecture}
 
 \appendix
@@ -700,16 +710,16 @@ For every $a \in (0, 11/10]$ ($2a \le 22/10 < 225/100$), consecutive term magnit
 \]
 so the series is alternating and strictly decreasing in magnitude; truncating at the even index $m = 6$ gives the certified upper bound $h'(a) \le h_{\mathrm{ub}}'(a) := \sum_{m=1}^6 (-1)^m \frac{4m}{(2m+1)!}(2a)^{2m-1}$.
 
-For $\widetilde{w}(u) = \sum_{n=1}^\infty c_n u^{n-1}$ and $\widetilde{w}'(u) = \sum_{n=2}^\infty (n - 1)c_n u^{n-2}$, the exact rational Cauchy coefficients $c_n = \frac{1}{n!}\int_0^1 t(t+1)\cdots(t+n-1)\,dt$ satisfy $0 < c_n \le 1$ for all $n \ge 1$. On every box in $[1/8, 11/10] \times [96/100, 1]$, Certificate~C3 asserts $0 < u < 1$ (specifically $u \le \sin^2(1.10) < 0.80$). Truncating at $M = 56$ exact rational coefficients yields the rigorous geometric tail enclosures
+For $\widetilde{w}(u) = \sum_{n=1}^\infty \gamma_n u^{n-1}$ and $\widetilde{w}'(u) = \sum_{n=2}^\infty (n - 1)\gamma_n u^{n-2}$, the exact rational Cauchy coefficients $\gamma_n = \frac{1}{n!}\int_0^1 t(t+1)\cdots(t+n-1)\,dt$ satisfy $0 < \gamma_n \le 1$ for all $n \ge 1$. On every box in $[1/8, 11/10] \times [96/100, 1]$, Certificate~C3 asserts $0 < u < 1$ (specifically $u \le \sin^2(1.10) < 0.80$). Truncating at $M = 56$ exact rational coefficients yields the rigorous geometric tail enclosures
 \[
-  0 < \sum_{n=M+1}^\infty c_n u^{n-1} \le \frac{u^M}{1 - u}, \qquad
-  0 < \sum_{n=M+1}^\infty (n - 1)c_n u^{n-2} \le \frac{M u^{M-1}}{(1 - u)^2}.
+  0 < \sum_{n=M+1}^\infty \gamma_n u^{n-1} \le \frac{u^M}{1 - u}, \qquad
+  0 < \sum_{n=M+1}^\infty (n - 1)\gamma_n u^{n-2} \le \frac{M u^{M-1}}{(1 - u)^2}.
 \]
 Substituting $h_{\mathrm{ub}}'(a)$ (since $\theta\widetilde{w}(u) > 0$) and the enclosures for $\widetilde{w}(u)$ and $\widetilde{w}'(u)$ into \eqref{eq:g1p-exact} produces a certified upper enclosure for $g_1'(\theta, a) > f_B'(\theta, a)$.
 
 \subsection{Certified Subdivisions and Global Margins}
 
-Evaluating \eqref{eq:fAp-lb} minus \eqref{eq:g1p-exact} and the five-term bound $U_5(r, a)(-2\ln\cos a)^{r/2}$ across uniform rational subdivisions yields the certified margins summarized below:
+Evaluating \eqref{eq:fAp-lb} minus \eqref{eq:g1p-exact} and the five-term bound $U_5(r, a)(-2\ln\cos a)^{r/2}$ across uniform rational subdivisions yields the certified margins summarized below (the split $a = 11/10$ lies just above the crossing at $(\theta, r) = (1, 1.84)$, leaving an outward-rounded $0.24\%$ margin on the upper box):
 \begin{itemize}[nosep]
   \item \emph{Small-$a$ ($a \in (0, 1/8]$, $r \in [184/100, 2]$, $32$ $r$-subintervals):} $f_A'(r, a) \ge 0.231049 > 371897/2322432 > f_B'(\theta, a)$.
   \item \emph{Main 3D box ($[1/8, 11/10] \times [184/100, 2] \times [96/100, 1]$, $128 \times 4 \times 4 = 2048$ boxes):} $f_A'(r, a) - g_1'(\theta, a) \ge 0.091822 > 0$.
@@ -717,9 +727,9 @@ Evaluating \eqref{eq:fAp-lb} minus \eqref{eq:g1p-exact} and the five-term bound 
   \item \emph{Analytic tail ($a \in [156/100, \pi/2)$, $r \in [184/100, 2]$):} $2 C_{\mathrm{tail}} \varepsilon_{\max}\ln(\pi/(2\varepsilon_{\max})) \le 0.142268 < 1$.
 \end{itemize}
 
-\section{Exact Scope of the \texttt{Init}-Only Lean~4.36.0 Formalization}\label{app:lean-scope}
+\section{Exact Scope of the \texttt{Init}-Only Lean~4.36.0 Checks}\label{app:lean-scope}
 
-Because the Lean development in \code{lean/AsymKhintchine/Basic.lean} uses Lean~4.36.0 \code{Init} with no real-number library, it formalizes the \emph{integer-polynomial identities, sum-of-squares factorizations, and finite-list inequalities over $\Z$}. Positivity over $\R$ (for real $u_0 \in (0, 1)$, real $r \in (0, 1]$, etc.) follows immediately by inspection of the verified SOS forms outside Lean; the analytic steps (Lemmas~\ref{lem:charfun}, \ref{lem:secant-mono}, \ref{lem:minorant}, \ref{lem:gaussian-extinction}, and~\ref{lem:np-single-crossing}) are proved in the text and certified by FLINT-Arb rather than in Lean. Table~\ref{tab:lean} records the exact formal statement of each of the 16 kernel-checked Lean theorems; \code{AuditAxioms.lean} verifies that every theorem depends at most on \code{propext} and \code{Quot.sound}.
+Because \code{lean/AsymKhintchine/Basic.lean} uses Lean~4.36.0 \code{Init} with no real-number library, it provides auxiliary checks of \emph{integer-polynomial identities, homogenized sum-of-squares factorizations, and finite-list inequalities over $\Z$}. By homogeneity, these integer statements immediately imply the corresponding rational inequalities, while real positivity (e.g.\ for $\tau \in (0, 1)$ in Theorem~\ref{thm:upper-moments}(c)) follows because the verified SOS forms are exact polynomial identities in $\Z[m, \tau]$ whose summands are nonnegative on $\R$; for \code{r3\_antisym\_witness\_beats\_x1\_and\_gaussian}, the numerical bound $\pi > 314/100$ is certified externally in FLINT-Arb (Certificate~C4), while Lean checks only the integer arithmetic $25 \cdot 3 < 8 \cdot 12 \land 3 \cdot 100 < 314$. All analytic steps (Lemmas~\ref{lem:charfun}, \ref{lem:secant-mono}, \ref{lem:minorant}, \ref{lem:gaussian-extinction}, and~\ref{lem:np-single-crossing}) are proved in the text and certified by FLINT-Arb rather than in Lean. Table~\ref{tab:lean} records the exact formal statement of each of the 16 kernel-checked Lean theorems; \code{AuditAxioms.lean} verifies that every theorem depends at most on \code{propext} and \code{Quot.sound}.
 
 \begin{table}[t]
 \centering
@@ -751,7 +761,7 @@ Lean Theorem Name & Exact Formal Statement over $\Z$ / \code{List Int} \\
 }
 \end{table}
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
 
 \bibitem{BaernsteinCulverhouse2002}
 A.~Baernstein~II and R.~C.~Culverhouse,
@@ -809,6 +819,11 @@ K.~Oleszkiewicz,
 On a nonsymmetric version of the Khinchine-Kahane inequality,
 in \emph{Stochastic Inequalities and Applications},
 Progr. Probab., vol.~56, Birkh\"auser, Basel, 2003, pp.~157-168.
+
+\bibitem{SamorodnitskyTaqqu1994}
+G.~Samorodnitsky and M.~S.~Taqqu,
+\emph{Stable Non-Gaussian Random Processes: Stochastic Models with Infinite Variance},
+Chapman \& Hall, New York, 1994.
 
 \bibitem{Szarek1976}
 S.~J.~Szarek,
