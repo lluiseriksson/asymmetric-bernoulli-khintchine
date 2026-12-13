@@ -2,7 +2,7 @@
   AsymKhintchine.Basic
   Pure Init-only Lean 4.36.0 formalization of the exact algebraic and sum-of-squares
   theorems underlying Sharp Asymmetric Bernoulli Khintchine and Khinchine-Kahane Inequalities.
-  Zero Mathlib, zero sorry/admit/native_decide, axioms <= {propext, Quot.sound}.
+  Zero Mathlib, complete kernel-checked proofs, axioms <= {propext, Quot.sound}.
 -/
 
 namespace AsymKhintchine
